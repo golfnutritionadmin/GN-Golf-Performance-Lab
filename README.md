@@ -1,2 +1,18 @@
-# GN-Golf-Performance-Lab
-Golf app Fitness
+# GN Golf Performance Lab — testversie 0.3
+
+Zelfstandige mobiele webapp/PWA, gehost als aparte Render Static Site.
+
+## Testen
+Open https://gn-golf-performance-lab.onrender.com op iPhone/iPad in Safari. Kies Deel → Zet op beginscherm om de webapp als icoon toe te voegen.
+
+## v0.3
+- Uitgebreide gestructureerde oefenbibliotheek met 30 oefeningen.
+- Oefenmetadata: bewegingsfocus, apparatuur, instructie, toepassingsreden, sets, herhalingen, rust en niveau.
+- Doelgerichte oefenselectie voor zes golfdoelstellingen.
+- Korte trainingscheck; antwoorden worden niet opgeslagen.
+- Conservatievere selectie wanneer gebruiker pijn of trainingsbeperkingen aangeeft.
+- Offline cache uitgebreid met de oefenbibliotheek.
+- Lokale trainingshistorie en golfmetingen; JSON export/import.
+
+## Grenzen
+Geen accounts, cloudsync, backend, automatische golfdata-import of Garmin R10/TrackMan-koppeling. De oefenbibliotheek en selectieregels zijn een ontwikkelbasis, geen gevalideerd medisch of individueel trainingsprotocol. Laat inhoud, belasting en progressie vóór commercieel gebruik beoordelen door een gekwalificeerde golf-fitnessdeskundige. De app stelt geen diagnose.
