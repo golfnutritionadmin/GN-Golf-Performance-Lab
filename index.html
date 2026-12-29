@@ -22,4 +22,60 @@ document.getElementById("saveMetric").onclick=function(){var ch=+document.getEle
 document.getElementById("export").onclick=function(){var a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.href=u;a.download="gn-golf-performance-data.json";a.click();URL.revokeObjectURL(u)};
 document.getElementById("importFile").onchange=async function(e){try{var x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.history)||!Array.isArray(x.metrics))throw Error();state=x;persist();renderProgress();toast("Gegevens geïmporteerd")}catch(err){toast("Dit bestand kan niet worden geïmporteerd")}};
 if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});renderProgress();
+</script>
+<style>
+.exercise{display:block;padding:14px}.exercise-head{display:flex;gap:12px;align-items:flex-start}.exercise-select{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800}.exercise-select input{width:18px;height:18px;accent-color:#286044}.setlog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}.setlog label{font-size:11px;color:var(--muted);font-weight:700}.setlog input{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;margin-top:4px}.progress-hint{font-size:12px;background:#f0f6ee;border-radius:8px;padding:9px;margin-top:9px}.exercise.disabled{opacity:.48}.exercise.disabled .setlog{display:none}
+</style>
+<script>
+(function(){
+  state.exerciseLogs=state.exerciseLogs||[];
+  function decorate(){
+    document.querySelectorAll("#exercises .exercise").forEach(function(card){
+      if(card.dataset.trackingReady)return;
+      var title=card.querySelector("h3");if(!title)return;
+      var id=Object.keys(EXERCISES).find(function(k){return EXERCISES[k].name===title.textContent});
+      if(!id)return;
+      card.dataset.exercise=id;card.dataset.trackingReady="1";
+      var dose=card.querySelector(".dose"),setsText=dose?dose.textContent:"2 sets",count=parseInt(setsText,10)||2;
+      var ex=EXERCISES[id],target=parseInt((ex.reps.match(/\d+/)||["8"])[0],10)||8;
+      var logs=state.exerciseLogs.filter(function(l){return l.id===id}),last=logs[logs.length-1];
+      var hint=last?"Vorige keer: "+last.sets.map(function(z){return (z.weight?z.weight+" kg × ":"")+z.reps+" reps"}).join(" · ")+". Bouw eerst herhalingen op met dezelfde belasting.":"Kies een gewicht waarmee je alle herhalingen gecontroleerd uitvoert.";
+      var head=document.createElement("label");head.className="exercise-select";head.innerHTML='<input class="exercise-enabled" type="checkbox" checked> Meenemen in training';
+      card.insertBefore(head,card.firstChild);
+      var hintEl=document.createElement("div");hintEl.className="progress-hint";hintEl.textContent=hint;card.appendChild(hintEl);
+      var log=document.createElement("div");log.className="setlog";
+      for(var i=0;i<count;i++){var cell=document.createElement("div");cell.innerHTML='<label>Set '+(i+1)+' · gewicht (kg)<input class="set-weight" type="number" min="0" step="0.5" placeholder="Bijv. 12"></label><label>Herhalingen<input class="set-reps" type="number" min="0" step="1" value="'+target+'"></label>';log.appendChild(cell)}
+      card.appendChild(log);
+      head.querySelector("input").onchange=function(){card.classList.toggle("disabled",!this.checked)};
+    });
+  }
+  var originalRender=renderPlan;
+  renderPlan=function(){originalRender();decorate()};
+  document.getElementById("complete").onclick=function(){
+    var date=new Date().toLocaleDateString("nl-NL"),saved=0;
+    document.querySelectorAll("#exercises .exercise[data-exercise]").forEach(function(card){
+      var enabled=card.querySelector(".exercise-enabled");if(!enabled||!enabled.checked)return;
+      var sets=Array.from(card.querySelectorAll(".setlog > div")).map(function(row){return {weight:row.querySelector(".set-weight").value?Number(row.querySelector(".set-weight").value):"",reps:Number(row.querySelector(".set-reps").value)||0}});
+      if(!sets.some(function(z){return z.reps>0||z.weight!==""}))return;
+      state.exerciseLogs.push({date:date,id:card.dataset.exercise,name:EXERCISES[card.dataset.exercise].name,sets:sets});saved++;
+    });
+    if(!saved){toast("Selecteer minimaal één oefening en registreer je herhalingen.");return}
+    state.sessions++;state.history.unshift({date:date,goal:DB[current].title,exercises:saved});persist();renderProgress();toast("Training en "+saved+" oefeningen geregistreerd.");
+  };
+  var oldProgress=renderProgress;
+  renderProgress=function(){
+    oldProgress();
+    var host=document.getElementById("history");
+    if(!state.exerciseLogs.length)return;
+    var section=document.createElement("section");section.innerHTML="<h3 style='margin-top:22px'>Progressie per oefening</h3>";
+    Array.from(new Set(state.exerciseLogs.map(function(l){return l.id}))).forEach(function(id){
+      var logs=state.exerciseLogs.filter(function(l){return l.id===id}),last=logs[logs.length-1],prev=logs.length>1?logs[logs.length-2]:null;
+      var line=document.createElement("div");line.className="log";
+      line.innerHTML="<b>"+last.name+"</b><br><span class='muted'>Laatste: "+last.sets.map(function(z){return (z.weight?z.weight+" kg × ":"")+z.reps+" reps"}).join(" · ")+"</span>"+(prev?"<br><span class='muted'>Vorige: "+prev.sets.map(function(z){return (z.weight?z.weight+" kg × ":"")+z.reps+" reps"}).join(" · ")+"</span>":"");
+      section.appendChild(line);
+    });host.appendChild(section);
+  };
+  var generate=document.getElementById("generate");generate.addEventListener("click",function(){setTimeout(decorate,0)});
+  if(state.exerciseLogs.length)persist();
+})();
 </script></body></html>
