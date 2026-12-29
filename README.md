@@ -1,4 +1,4 @@
-# GN Golf Performance Lab — testversie 0.3
+# GN Golf Performance Lab — testversie 0.4
 
 Zelfstandige mobiele webapp/PWA, gehost als aparte Render Static Site.
 
@@ -7,6 +7,10 @@ Open https://gn-golf-performance-lab.onrender.com op iPhone/iPad in Safari. Kies
 
 ## v0.3
 - Uitgebreide gestructureerde oefenbibliotheek met 30 oefeningen.
+- Per trainingsdoel een vaste basis van spierversterkende oefeningen en coretraining.
+- Oefeningen individueel aan- of uitzetten voor een trainingssessie.
+- Per set gewicht (kg) en werkelijk behaalde herhalingen registreren.
+- Trainingshistorie per oefening; eerdere prestaties geven een voorzichtige progressiesuggestie voor de volgende sessie.
 - Oefenmetadata: bewegingsfocus, apparatuur, instructie, toepassingsreden, sets, herhalingen, rust en niveau.
 - Doelgerichte oefenselectie voor zes golfdoelstellingen.
 - Korte trainingscheck; antwoorden worden niet opgeslagen.
