@@ -37,7 +37,7 @@ if("serviceWorker"in navigator)window.addEventListener("load",function(){navigat
       card.dataset.exercise=id;card.dataset.trackingReady="1";
       var dose=card.querySelector(".dose"),setsText=dose?dose.textContent:"2 sets",count=parseInt(setsText,10)||2;
       var ex=EXERCISES[id],target=parseInt((ex.reps.match(/\d+/)||["8"])[0],10)||8;
-      var logs=state.exerciseLogs.filter(function(l){return l.id===id}),last=logs[0];
+      var logs=state.exerciseLogs.filter(function(l){return l.id===id}),last=logs[logs.length-1];
       var targetReached=last&&last.sets.length>0&&last.sets.every(function(z){return z.reps>=target});var hint=last?(targetReached?"Je haalde vorige keer alle doelherhalingen. Als de uitvoering technisch goed en comfortabel was, kun je een kleine stap in gewicht proberen (circa 2–5%).": "Vorige keer: "+last.sets.map(function(z){return (z.weight?z.weight+" kg × ":"")+z.reps+" reps"}).join(" · ")+". Houd het gewicht gelijk en bouw eerst herhalingen op."): "Kies een gewicht waarmee je alle herhalingen gecontroleerd uitvoert.";
       var head=document.createElement("label");head.className="exercise-select";head.innerHTML='<input class="exercise-enabled" type="checkbox" checked> Meenemen in training';
       card.insertBefore(head,card.firstChild);
@@ -71,7 +71,7 @@ if("serviceWorker"in navigator)window.addEventListener("load",function(){navigat
     if(!state.exerciseLogs.length)return;
     var section=document.createElement("section");section.innerHTML="<h3 style='margin-top:22px'>Progressie per oefening</h3>";
     Array.from(new Set(state.exerciseLogs.map(function(l){return l.id}))).forEach(function(id){
-      var logs=state.exerciseLogs.filter(function(l){return l.id===id}),last=logs[0],prev=logs.length>1?logs[1]:null;
+      var logs=state.exerciseLogs.filter(function(l){return l.id===id}),last=logs[logs.length-1],prev=logs.length>1?logs[logs.length-2]:null;
       var line=document.createElement("div");line.className="log";
       line.innerHTML="<b>"+last.name+"</b><br><span class='muted'>Laatste: "+last.sets.map(function(z){return (z.weight?z.weight+" kg × ":"")+z.reps+" reps"}).join(" · ")+"</span>"+(prev?"<br><span class='muted'>Vorige: "+prev.sets.map(function(z){return (z.weight?z.weight+" kg × ":"")+z.reps+" reps"}).join(" · ")+"</span>":"");
       section.appendChild(line);
