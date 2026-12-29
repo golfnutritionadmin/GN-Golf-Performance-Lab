@@ -1,9 +1,15 @@
-# GN Golf Performance Lab — testversie 0.6
+# GN Golf Performance Lab — testversie 0.7
 
 Zelfstandige mobiele webapp/PWA, gehost als aparte Render Static Site.
 
 ## Testen
 Open https://gn-golf-performance-lab.onrender.com op iPhone/iPad in Safari. Kies Deel → Zet op beginscherm om de webapp als icoon toe te voegen.
+
+## v0.7
+- Oefenhistorie gebruikt nu consequent de meest recente sessie; progressieadvies vergelijkt de laatste twee registraties.
+- Oefenselectie valt niet meer ongemerkt terug op oefeningen die niet passen bij de gekozen apparatuur of het niveau.
+- Bij een lege selectie krijgt de gebruiker een duidelijke melding in plaats van een verkeerd programma.
+- Het cardio-/uithoudingsdoel verwijst niet langer naar een niet-bestaande oefening die als goblet squat werd getoond.
 
 ## v0.6
 - Oefeningen hebben een duidelijke knop om details te openen en de oefening te starten.
