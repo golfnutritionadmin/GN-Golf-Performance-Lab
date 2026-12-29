@@ -36,8 +36,8 @@ distance:{title:"Meer afstand",reason:"Afstand wordt niet door fitness alleen be
 consistency:{title:"Consistentere swing",reason:"Balans, coördinatie en rompcontrole kunnen een fysieke basis ondersteunen, maar garanderen geen technische consistentie.",exerciseIds:["balance","deadbug","pallof","bird","bandwalk","openbook","step","farmer"]},
 stability:{title:"Meer stabiliteit",reason:"De focus ligt op eenbenige controle, heupkracht en het weerstaan van ongewenste rompbeweging.",exerciseIds:["balance","split","sideplank","pallof","bandwalk","march","step","rotationhold"]},
 rotation:{title:"Betere rotatie",reason:"De selectie combineert beweeglijkheid van heupen en bovenrug met actieve rotatiekracht en rompcontrole.",exerciseIds:["openbook","hip90","bandrot","woodchop","wallslide","mobankle","deadbug","rotationhold"]},
-endurance:{title:"Fit over 18 holes",reason:"Aerobe conditie, spieruithoudingsvermogen en functionele kracht kunnen helpen om de fysieke belasting van een ronde te dragen.",exerciseIds:["walk","bike","step","bodyweight","calf","farmer","bird","hipbridge"]}
+endurance:{title:"Fit over 18 holes",reason:"Aerobe conditie, spieruithoudingsvermogen en functionele kracht kunnen helpen om de fysieke belasting van een ronde te dragen.",exerciseIds:["walk","bike","step","calf","farmer","bird","hipbridge"]}
 };
-goals.endurance.exerciseIds=goals.endurance.exerciseIds.map(function(id){return id==="bodyweight"?"goblet":id});
+
 window.GN_LIBRARY={exercises:exercises,goals:goals};
 })();
