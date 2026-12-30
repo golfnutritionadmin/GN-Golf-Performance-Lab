@@ -935,3 +935,139 @@ document.addEventListener("touchmove",function(e){
 placeSaveControl();
 })();
 </script>
+
+
+<style id="gn-program-structure-071">
+/* Program and workout structure inspired by the supplied reference recording. */
+#gnProgramHero{display:grid;grid-template-columns: minmax(110px, .82fr) 1.18fr;gap:14px;align-items:stretch;margin:0 0 18px;padding:0;overflow:hidden;border:1px solid #2b3930;border-radius:18px;background:#171d1a;color:#f5f7f4}
+#gnProgramHero .gn-hero-photo{width:100%;height:100%;min-height:180px;object-fit:cover;background:#26342b}
+#gnProgramHero .gn-hero-copy{padding:16px 14px 14px 0;align-self:center;min-width:0}
+#gnProgramHero h2{font-size:21px;line-height:1.15;margin:7px 0 10px;color:#fff}
+#gnProgramHero .gn-hero-meta{display:grid;gap:7px;color:#c2cec5;font-size:12px}
+#gnProgramHero .gn-hero-meta span:before{display:inline-block;width:19px;color:#c8ed75}
+#gnProgramHero .gn-hero-meta span:nth-child(1):before{content:"◈"}
+#gnProgramHero .gn-hero-meta span:nth-child(2):before{content:"◷"}
+#gnProgramHero .gn-hero-meta span:nth-child(3):before{content:"▤"}
+#gnProgramHero .gn-hero-meta span:nth-child(4):before{content:"⌁"}
+#gnWorkoutStructure{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+#gnWorkoutStructure .gn-structure-heading{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:850;color:#c8ed75;margin:10px 2px 2px}
+#gnWorkoutStructure details.gn-workout-group{border:1px solid #303a34;border-radius:14px;background:#171d1a;overflow:hidden}
+#gnWorkoutStructure details.gn-workout-group>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:58px;padding:13px 14px;color:#f4f7f4;font-size:14px;font-weight:750;cursor:pointer}
+#gnWorkoutStructure details.gn-workout-group>summary::-webkit-details-marker{display:none}
+#gnWorkoutStructure details.gn-workout-group>summary:before{content:"›";font-size:23px;color:#c8ed75;transition:transform .15s}
+#gnWorkoutStructure details.gn-workout-group[open]>summary:before{transform:rotate(90deg)}
+#gnWorkoutStructure .gn-group-meta{margin-left:auto;color:#aab8ae;font-size:11px;font-weight:550;white-space:nowrap}
+#gnWorkoutStructure .gn-group-body{padding:0 10px 12px}
+#gnWorkoutStructure .gn-group-note{margin:0 2px 12px;padding:11px 12px;border-radius:10px;background:#202923;color:#c5d0c8;font-size:12px;line-height:1.5}
+#gnWorkoutStructure .exercise{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px 10px;margin:8px 0!important;padding:10px!important;border:1px solid #344239!important;border-radius:12px!important;background:#202923!important;color:#f4f7f4!important;min-width:0}
+#gnWorkoutStructure .exercise .exercise-role-label{display:none!important}
+#gnWorkoutStructure .exercise .exercise-summary{order:1;flex:1 1 100%;min-width:0;display:flex;align-items:center;gap:10px;min-height:52px;padding:0!important;margin:0!important;border:0!important;color:#fff!important;text-align:left}
+#gnWorkoutStructure .exercise .exercise-thumb{flex:0 0 54px;width:54px;height:54px;border-radius:9px;background:#303a35!important}
+#gnWorkoutStructure .exercise .exercise-thumb img{width:54px;height:54px;object-fit:cover}
+#gnWorkoutStructure .exercise .exercise-summary-name{flex:1;font-size:14px;font-weight:700;color:#f4f7f4}
+#gnWorkoutStructure .exercise .exercise-summary-chevron{display:none}
+#gnWorkoutStructure .exercise .exercise-main-info,
+#gnWorkoutStructure .exercise .dose,
+#gnWorkoutStructure .exercise .starter-load,
+#gnWorkoutStructure .exercise .training-frequency,
+#gnWorkoutStructure .exercise .progress-hint,
+#gnWorkoutStructure .exercise .golf-relevance,
+#gnWorkoutStructure .exercise .exercise-video,
+#gnWorkoutStructure .exercise .demo-pending{display:none!important}
+#gnWorkoutStructure .gn-exercise-actions{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex:1 1 100%}
+#gnWorkoutStructure .gn-exercise-actions button{min-height:39px;padding:8px 13px;border-radius:20px;border:1px solid #536a59;background:#29372e;color:#e3efdb;font-size:12px;font-weight:750;touch-action:manipulation}
+#gnWorkoutStructure .gn-exercise-actions button.primary{background:#c8ed75;border-color:#c8ed75;color:#173d2e}
+#gnWorkoutStructure .exercise .setlog{display:none!important;order:4;flex:1 1 100%;width:100%;margin:4px 0 0!important}
+#gnWorkoutStructure .exercise.gn-entry-open .setlog{display:grid!important}
+#gnWorkoutStructure .exercise .set-head{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 30px;gap:7px;align-items:center;padding:0 7px;color:#bdcbbf;font-size:10px;font-weight:800;letter-spacing:.04em}
+#gnWorkoutStructure .exercise .set-entry{display:grid!important;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 30px!important;gap:7px;align-items:center;padding:8px!important;margin:0 0 6px!important;min-width:0;background:#171d1a!important;border:1px solid #34443a!important;border-radius:10px}
+#gnWorkoutStructure .exercise .set-entry>b{color:#c8ed75;font-size:12px}
+#gnWorkoutStructure .exercise .set-entry input:not([type=checkbox]){width:100%;min-width:0;min-height:44px;padding:8px 5px!important;text-align:center;font-size:16px!important;background:#101612;color:#fff;border:1px solid #45564a;border-radius:8px}
+#gnWorkoutStructure .exercise .set-complete-label{display:flex;align-items:center;justify-content:center;min-height:44px;margin:0}
+#gnWorkoutStructure .exercise .set-done{width:23px;height:23px;accent-color:#c8ed75}
+#gnWorkoutStructure .gn-exercise-detail{position:fixed;inset:0;z-index:100001;overflow-y:auto;background:#101312;color:#f5f7f4;padding:calc(env(safe-area-inset-top) + 56px) 15px calc(env(safe-area-inset-bottom) + 28px);font-family:system-ui,-apple-system,sans-serif}
+#gnWorkoutStructure .gn-exercise-detail header{position:fixed;top:0;left:0;right:0;height:calc(56px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;background:#101312;border-bottom:1px solid #29342d;z-index:2}
+#gnWorkoutStructure .gn-exercise-detail header button{border:0;background:none;color:#fff;font-size:28px}
+#gnWorkoutStructure .gn-exercise-detail main{max-width:620px;margin:auto}
+#gnWorkoutStructure .gn-exercise-detail .gn-detail-media{width:100%;aspect-ratio:4/5;max-height:58vh;overflow:hidden;border-radius:13px;background:#202923}
+#gnWorkoutStructure .gn-exercise-detail .gn-detail-media iframe{width:100%;height:100%;border:0}
+#gnWorkoutStructure .gn-exercise-detail h1{font-size:24px;margin:17px 0}
+#gnWorkoutStructure .gn-exercise-detail .gn-detail-block{padding:16px;margin:10px 0;border-radius:14px;background:#202923}
+#gnWorkoutStructure .gn-exercise-detail .gn-detail-block h3{margin:0 0 8px;font-size:15px}
+#gnWorkoutStructure .gn-exercise-detail .gn-detail-block p{margin:0;color:#d0d9d2;font-size:14px;line-height:1.6}
+#gnWorkoutStructure .gn-exercise-detail .gn-history{font-size:12px;color:#c8d3ca;line-height:1.7}
+#gnWorkoutStructure .gn-workout-finish{width:100%;min-height:52px;margin:14px 0 8px;border-radius:13px}
+@media(max-width:520px){#gnProgramHero{grid-template-columns:112px minmax(0,1fr);gap:12px}#gnProgramHero .gn-hero-photo{min-height:166px}#gnProgramHero .gn-hero-copy{padding:12px 10px 12px 0}#gnProgramHero h2{font-size:18px}#gnWorkoutStructure .gn-group-meta{font-size:10px}#gnWorkoutStructure .exercise .set-head,#gnWorkoutStructure .exercise .set-entry{grid-template-columns:23px minmax(0,1fr) minmax(0,1fr) 25px!important;gap:5px}}
+body.training-active #gnWorkoutPlayer{display:none!important}
+body.training-active #program .panel{min-width:0}
+body.training-active #program .layout{display:block}
+</style>
+<script id="gn-program-structure-071-js">
+(function(){
+"use strict";
+var baseRender=window.renderPlan;
+function escGN(value){return String(value==null?"":value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function detailFor(card){
+ var id=card.dataset.exercise,ex=window.EXERCISES&&window.EXERCISES[id];if(!ex)return;
+ var title=card.querySelector(".exercise-summary-name"),video=card.querySelector(".exercise-video iframe"),why=card.querySelector(".golf-relevance"),main=card.querySelector(".exercise-main-info"),logs=(window.state.exerciseLogs||[]).filter(function(x){return x.id===id}).slice(-8).reverse();
+ var history=logs.length?logs.map(function(log){return "<p>"+escGN(new Date(log.date).toLocaleDateString("nl-NL"))+" · "+log.sets.map(function(set){return (set.reps||"—")+" herhalingen · "+(set.weight===""?"lichaamsgewicht":set.weight+" kg")}).join(" / ")+"</p>"}).join(""):"<p>Nog geen trainingsregistraties voor deze oefening.</p>";
+ var page=document.createElement("section");page.className="gn-exercise-detail";
+ page.innerHTML='<header><button type="button" data-close aria-label="Terug">‹</button><b>Oefening</b><span></span></header><main>'+(video?'<div class="gn-detail-media"><iframe src="'+escGN(video.src)+'" title="Demonstratie '+escGN(ex.name)+'" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>':'<div class="gn-detail-media" style="display:grid;place-items:center;font-size:64px">'+escGN(ex.icon)+'</div>')+'<h1>'+escGN(ex.name)+'</h1><section class="gn-detail-block"><h3>Zo voer je de oefening uit</h3><p>'+escGN(ex.instructions)+'</p></section><section class="gn-detail-block"><h3>Wat doet dit voor golf?</h3><p>'+escGN((why&&why.textContent)||ex.golfBenefit||ex.why||"Ondersteunt je fysieke basis voor golf.")+'</p></section><section class="gn-detail-block"><h3>Jouw trainingshistorie</h3><div class="gn-history">'+history+'</div></section><section class="gn-detail-block"><h3>Materiaal</h3><p>'+escGN(ex.equipmentLabel)+'</p></section></main>';
+ document.body.appendChild(page);page.querySelector("[data-close]").onclick=function(){page.remove()};
+}
+function addHero(host){
+ var existing=document.getElementById("gnProgramHero");if(existing)existing.remove();
+ var cards=Array.from(host.querySelectorAll(".exercise[data-exercise]")),first=cards[0],img=first&&first.querySelector(".exercise-thumb img"),routine=window.state.customProgram||{},title=routine.name||document.getElementById("programTitle").textContent;
+ var hero=document.createElement("section");hero.id="gnProgramHero";
+ hero.innerHTML=(img?'<img class="gn-hero-photo" src="'+escGN(img.src)+'" alt="">':'<div class="gn-hero-photo" style="display:grid;place-items:center;font-size:58px">🏌️</div>')+'<div class="gn-hero-copy"><div style="font-size:10px;letter-spacing:.14em;color:#c8ed75;font-weight:850">GN TRAININGSPROGRAMMA</div><h2>'+escGN(title)+'</h2><div class="gn-hero-meta"><span>'+escGN(routine.level||document.getElementById("level").value||"Gemiddeld")+' niveau</span><span>'+escGN(routine.blockWeeks||document.getElementById("blockWeeks").value||"6")+' weken</span><span>'+escGN(routine.frequency||document.getElementById("frequency").value||"3")+'× per week</span><span>'+escGN(routine.equipment==="full"?"Sportschool":routine.equipment==="home"?"Thuis met gewichten":"Elastieken / lichaamsgewicht")+'</span></div></div>';
+ host.parentNode.insertBefore(hero,host);
+}
+function makeGroup(name,meta,note,open){
+ var d=document.createElement("details");d.className="gn-workout-group";d.open=!!open;
+ var sum=document.createElement("summary");sum.innerHTML=escGN(name)+'<span class="gn-group-meta">'+escGN(meta)+'</span>';d.appendChild(sum);
+ var body=document.createElement("div");body.className="gn-group-body";if(note){var p=document.createElement("p");p.className="gn-group-note";p.textContent=note;body.appendChild(p)}d.appendChild(body);return {node:d,body:body};
+}
+function rebuild(){
+ var host=document.getElementById("exercises");if(!host||!window.state)return;
+ if(state.programMode!=="saved"&&state.programMode!=="training"){var oldHero=document.getElementById("gnProgramHero");if(oldHero)oldHero.remove();return}
+ var cards=Array.from(host.querySelectorAll(".exercise[data-exercise]"));if(!cards.length)return;
+ var old=host.querySelector("#gnWorkoutStructure");if(old)old.remove();
+ addHero(host);
+ var structure=document.createElement("div");structure.id="gnWorkoutStructure";
+ var heading=document.createElement("div");heading.className="gn-structure-heading";heading.textContent="Workout details";structure.appendChild(heading);
+ var warm=makeGroup("Warming-up","5 min","Begin rustig. Verhoog je lichaamstemperatuur en bereid heupen, romp en schouders voor op de oefeningen.",false);structure.appendChild(warm.node);
+ var roundCount=Math.ceil(cards.length/2);
+ cards.forEach(function(card,index){
+  var round=Math.floor(index/2),group;
+  if(!structure.querySelector('[data-round="'+round+'"]')){
+   group=makeGroup("Round "+(round+1),(Math.min(2,cards.length-index))+" oefeningen · "+(parseInt((card.querySelector(".dose")||{}).textContent,10)||3)+" sets", "Voer de oefeningen gecontroleerd uit. Neem de voorgeschreven rust tussen de sets en houd de techniek constant.",round===0);
+   group.node.dataset.round=String(round);structure.appendChild(group.node);
+  }else group={body:structure.querySelector('[data-round="'+round+'"] .gn-group-body')};
+  card.style.display="flex";card.classList.remove("exercise-open","gn-entry-open");
+  var summary=card.querySelector(".exercise-summary");
+  if(summary){
+   var fresh=summary.cloneNode(true);summary.replaceWith(fresh);
+   fresh.setAttribute("aria-expanded","false");
+   fresh.onclick=function(e){e.preventDefault();e.stopPropagation();detailFor(card)};
+  }
+  var oldActions=card.querySelector(".gn-exercise-actions");if(oldActions)oldActions.remove();
+  var actions=document.createElement("div");actions.className="gn-exercise-actions";
+  var detail=document.createElement("button");detail.type="button";detail.textContent="Details";detail.onclick=function(){detailFor(card)};
+  var entry=document.createElement("button");entry.type="button";entry.className="primary";entry.textContent="Sets invoeren";entry.onclick=function(){var isOpen=card.classList.toggle("gn-entry-open");entry.textContent=isOpen?"Invoer sluiten":"Sets invoeren";if(isOpen){var firstInput=card.querySelector(".set-entry input:not([type=checkbox])");if(firstInput)firstInput.focus({preventScroll:true})}};
+  actions.appendChild(detail);actions.appendChild(entry);card.appendChild(actions);
+  var log=card.querySelector(".setlog");if(log){log.classList.remove("hidden");log.style.display="none"}
+  group.body.appendChild(card);
+ });
+ var cool=makeGroup("Cool down","3–5 min","Sluit af met rustig bewegen en ontspannen mobiliteit. Noteer eventuele bijzonderheden over herstel of ongemak.",false);structure.appendChild(cool.node);
+ host.appendChild(structure);
+ var finish=document.getElementById("complete");if(finish){finish.classList.add("gn-workout-finish");finish.textContent="Mark activity as complete";finish.style.display=state.programMode==="training"?"flex":"none";if(finish.parentNode!==host)host.appendChild(finish);else host.appendChild(finish)}
+ var actionsBar=document.getElementById("programActions");if(actionsBar&&actionsBar.parentNode!==host)host.appendChild(actionsBar);
+}
+if(typeof baseRender==="function"){
+ window.renderPlan=function(){baseRender.apply(this,arguments);rebuild()};
+}
+document.addEventListener("input",function(e){if(e.target.matches("#gnWorkoutStructure .set-entry input")){var b=e.target.closest(".exercise")&&e.target.closest(".exercise").querySelector(".gn-exercise-actions .primary");if(b)b.textContent="Invoer wordt bewaard ✓"}});
+document.addEventListener("change",function(e){if(e.target.matches("#gnWorkoutStructure .set-entry input")){var b=e.target.closest(".exercise")&&e.target.closest(".exercise").querySelector(".gn-exercise-actions .primary");if(b)b.textContent="Invoer bewaard ✓"}});
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",rebuild);else rebuild();
+})();
+</script>
