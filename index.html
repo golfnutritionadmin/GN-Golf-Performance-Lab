@@ -914,9 +914,8 @@ document.addEventListener("click",function(e){
  if(label!=="start programma")return;
  e.preventDefault();e.stopImmediatePropagation();
  if(!window.state)return;
- if(!state.activeSession||state.activeSession.routineId!==(state.customProgram&&state.customProgram.id)){
-  state.activeSession={routineId:state.customProgram&&state.customProgram.id||"",routineName:state.customProgram&&state.customProgram.name||"Mijn programma",goal:state.goal||"",startedAt:new Date().toISOString(),elapsedSeconds:0,runningSince:new Date().toISOString(),draft:{}};
- }else if(!state.activeSession.runningSince){state.activeSession.runningSince=new Date().toISOString()}
+ /* Every explicit start is a genuinely new workout. Never resume stale draft/session data. */
+ state.activeSession={routineId:state.customProgram&&state.customProgram.id||"",routineName:state.customProgram&&state.customProgram.name||"Mijn programma",goal:state.goal||"",startedAt:new Date().toISOString(),elapsedSeconds:0,runningSince:new Date().toISOString(),draft:{}};
  state.programMode="training";
  if(typeof window.persist==="function")persist();
  try{window.renderPlan();var program=document.getElementById("program");if(program)program.scrollIntoView({block:"start",behavior:"smooth"});if(typeof window.toast==="function")toast("Training gestart. Je volledige trainingsschema staat klaar.")}
@@ -1297,4 +1296,78 @@ document.addEventListener("click",function(e){
   }
  },0);
 },false);
+</script>
+<style id="gn-training-controls-rebuild-075">
+#gnWorkoutStructure .exercise .gn-exercise-actions{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:3!important;flex:1 1 100%!important;width:100%!important;order:5!important;gap:8px!important;margin-top:8px!important}
+#gnWorkoutStructure .exercise .gn-exercise-actions button{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;min-height:44px!important}
+#gnWorkoutStructure .exercise .setlog{display:none!important}
+#gnWorkoutStructure .exercise.gn-entry-open .setlog{display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important}
+#gnWorkoutStructure .exercise.gn-entry-open .setlog .set-entry{display:grid!important}
+#gnWorkoutStructure .exercise.gn-entry-open .setlog input{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:relative!important;z-index:4!important}
+#gnWorkoutStructure .exercise .setlog input:not([type=checkbox]){min-height:48px!important;font-size:16px!important;touch-action:manipulation!important}
+</style>
+<script id="gn-training-controls-rebuild-075-js">
+(function(){
+"use strict";
+function ensureControls(){
+ var root=document.getElementById("gnWorkoutStructure");
+ if(!root)return;
+ root.querySelectorAll(".exercise[data-exercise]").forEach(function(card){
+  var log=card.querySelector(".setlog");
+  if(!log)return;
+  var actions=card.querySelector(".gn-exercise-actions");
+  if(!actions){
+   actions=document.createElement("div");actions.className="gn-exercise-actions";
+   card.appendChild(actions);
+  }
+  var entry=actions.querySelector("[data-gn-open-entry]");
+  if(!entry){
+   entry=document.createElement("button");entry.type="button";entry.dataset.gnOpenEntry="1";entry.className="primary";entry.textContent="Sets invoeren";
+   actions.appendChild(entry);
+  }
+  if(!actions.querySelector("[data-gn-details]")){
+   var detail=document.createElement("button");detail.type="button";detail.dataset.gnDetails="1";detail.textContent="Details";
+   detail.addEventListener("click",function(){var summary=card.querySelector(".exercise-summary");if(summary)summary.click()});
+   actions.appendChild(detail);
+  }
+  log.classList.remove("hidden");
+  if(!card.classList.contains("gn-entry-open"))log.style.setProperty("display","none","important");
+ });
+}
+function save(){
+ if(!window.state||!state.activeSession||state.programMode!=="training")return;
+ state.activeSession.draft=state.activeSession.draft||{};
+ document.querySelectorAll("#gnWorkoutStructure .exercise[data-exercise]").forEach(function(card){
+  var log=card.querySelector(".setlog");if(!log)return;
+  state.activeSession.draft[card.dataset.exercise]=Array.from(log.querySelectorAll(".set-entry")).map(function(row){
+   function v(sel){var el=row.querySelector(sel);return el?(el.type==="checkbox"?el.checked:el.value):""}
+   return {weight:v(".set-weight"),reps:v(".set-reps"),resistance:v(".set-resistance"),duration:v(".set-duration"),effort:v(".effort-rating"),done:v(".set-done")};
+  });
+ });
+ if(typeof window.persist==="function")window.persist();
+}
+document.addEventListener("click",function(e){
+ var entry=e.target.closest("#gnWorkoutStructure [data-gn-open-entry]");
+ if(entry){
+  e.preventDefault();e.stopPropagation();
+  var card=entry.closest(".exercise"),log=card&&card.querySelector(".setlog");
+  if(!card||!log)return;
+  var opened=card.classList.toggle("gn-entry-open");
+  if(opened){log.style.removeProperty("display");log.style.setProperty("display","grid","important");entry.textContent="Invoer sluiten";var first=log.querySelector("input:not([type=checkbox])");if(first)first.focus({preventScroll:true})}
+  else{log.style.setProperty("display","none","important");entry.textContent="Sets invoeren"}
+  save();return;
+ }
+ if(e.target.closest("#complete"))save();
+},true);
+document.addEventListener("input",function(e){
+ if(!e.target.matches("#gnWorkoutStructure .set-entry input"))return;
+ var row=e.target.closest(".set-entry"),done=row&&row.querySelector(".set-done");
+ if(done)done.checked=true;
+ save();
+});
+document.addEventListener("change",function(e){if(e.target.matches("#gnWorkoutStructure .set-entry input"))save()});
+var mo=new MutationObserver(ensureControls);
+mo.observe(document.body,{childList:true,subtree:true});
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ensureControls);else ensureControls();
+})();
 </script>
