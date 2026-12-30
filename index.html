@@ -875,6 +875,7 @@ setTimeout(addSaveCheckpoint,0);
 .kic-bottom-nav.gn-main-nav .kic-nav-icon{display:block!important;font-size:20px!important;line-height:1.1!important}
 .kic-bottom-nav.gn-main-nav small{display:block!important;max-width:100%!important;overflow:visible!important;white-space:nowrap!important;font-size:10px!important;line-height:1.15!important}
 .wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+body.training-active .gn-main-nav{display:grid!important}
 body.training-active .wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
 @media(min-width:701px){.kic-bottom-nav.gn-main-nav{max-width:760px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;border:1px solid #35443a!important;border-bottom:0!important;border-radius:16px 16px 0 0!important}}
 </style>
@@ -895,7 +896,7 @@ if(typeof previousRender==="function"){
   finally{if(mode==="training")state.programMode=mode}
   if(mode==="training"){
    document.body.classList.add("training-active");
-   var nav=document.querySelector(".gn-main-nav");if(nav)nav.style.display="none";
+   
    var sticky=document.getElementById("stickyProgramBar");if(sticky)sticky.style.display="none";
    var finish=document.getElementById("complete");if(finish){finish.style.display="flex";finish.textContent="Training afronden"}
    var actions=document.getElementById("programActions");
