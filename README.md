@@ -1,4 +1,4 @@
-# GN Golf Performance Lab — testversie 0.14
+# GN Golf Performance Lab — testversie 0.16
 
 
 Zelfstandige mobiele webapp/PWA, gehost als aparte Render Static Site.
@@ -6,7 +6,7 @@ Zelfstandige mobiele webapp/PWA, gehost als aparte Render Static Site.
 ## Testen
 Open https://gn-golf-performance-lab.onrender.com op iPhone/iPad in Safari. Kies Deel → Zet op beginscherm om de webapp als icoon toe te voegen.
 
-## v0.14
+## v0.16\n- Trainingsprofiel heeft een aparte opslagknop en duidelijke opgeslagen/niet-opgeslagen status.\n- Nieuwe volgorde: profiel opslaan → golfdoel kiezen → niveau/apparatuur/frequentie instellen → programma genereren.\n- Geselecteerde oefenkaarten tonen waar een gecontroleerde demonstratievideo beschikbaar is direct in de kaart; overige oefeningen behouden een zoeklink totdat een demonstratie is gecontroleerd.\n- Voorbeelden zijn ingesloten via de privacyvriendelijke YouTube-nocookie-player.\n\n## v0.14
 - Per oefening een progressieadvies op basis van de laatste opgeslagen sets en de beoordeling van gewicht en herhalingen.
 - Bij te zwaar/moeilijk wordt een voorzichtige verlaging voorgesteld; bij te licht/makkelijk een kleine verhoging; bij passende belasting wordt eerst naar de bovenkant van de herhalingsrange opgebouwd.
 - Bij het bereiken van de bovenkant van de herhalingsrange met passende inspanning wordt een kleine gewichtsverhoging voorgesteld.
