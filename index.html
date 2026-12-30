@@ -181,6 +181,7 @@ if("serviceWorker"in navigator)window.addEventListener("load",function(){navigat
   };
   state.goalSelections=state.goalSelections||{};
   var activeExercisePage=0;
+  function safe(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function decorate(){
     document.querySelectorAll("#exercises .exercise").forEach(function(card,cardIndex){
       if(card.dataset.trackingReady)return;
