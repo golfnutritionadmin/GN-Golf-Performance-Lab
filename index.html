@@ -1206,3 +1206,76 @@ html,body{overflow-x:hidden}
  #stickyProgramBar button{font-size:14px!important;padding:9px 11px!important}
 }
 </style>
+<style id="gn-training-entry-repair-074">
+/* Restore the set-entry actions hidden by an older collapsed-card selector. */
+#gnWorkoutStructure .exercise .gn-exercise-actions{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ flex:1 1 100%!important;width:100%!important;order:3!important;
+ justify-content:flex-start!important;flex-wrap:wrap!important;
+}
+#gnWorkoutStructure .exercise .gn-exercise-actions button{
+ display:inline-flex!important;visibility:visible!important;align-items:center!important;
+ justify-content:center!important;min-height:44px!important;opacity:1!important;
+}
+#gnWorkoutStructure .exercise.gn-entry-open .setlog{
+ display:grid!important;visibility:visible!important;opacity:1!important;
+}
+#gnWorkoutStructure .exercise.gn-entry-open .setlog .set-entry{display:grid!important}
+#gnWorkoutStructure .exercise.gn-entry-open .setlog input{display:block!important;visibility:visible!important;pointer-events:auto!important}
+#gnWorkoutStructure .exercise .gn-save-entry-now{
+ min-height:44px!important;padding:8px 14px!important;border-radius:22px!important;
+ border:1px solid #536a59!important;background:#c8ed75!important;color:#173d2e!important;
+ font-size:13px!important;font-weight:800!important;
+}
+body.training-active .wrap{padding-bottom:calc(170px + env(safe-area-inset-bottom))!important}
+body.training-active #complete{
+ position:fixed!important;left:12px!important;right:12px!important;
+ bottom:calc(78px + env(safe-area-inset-bottom))!important;
+ z-index:99989!important;width:auto!important;max-width:620px!important;
+ margin:0 auto!important;min-height:54px!important;padding:13px 18px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ border-radius:28px!important;background:#c8ed75!important;color:#173d2e!important;
+ box-shadow:0 8px 26px rgba(0,0,0,.42)!important;
+}
+</style>
+<script id="gn-training-entry-repair-074-js">
+(function(){
+"use strict";
+function saveDrafts(){
+ if(!window.state||!state.activeSession||state.programMode!=="training")return;
+ state.activeSession.draft=state.activeSession.draft||{};
+ document.querySelectorAll("#gnWorkoutStructure .exercise[data-exercise]").forEach(function(card){
+  var id=card.dataset.exercise,log=card.querySelector(".setlog");if(!log)return;
+  state.activeSession.draft[id]=Array.from(log.querySelectorAll(".set-entry")).map(function(row){
+   function value(sel){var el=row.querySelector(sel);return el?(el.type==="checkbox"?el.checked:el.value):""}
+   return {weight:value(".set-weight"),resistance:value(".set-resistance"),reps:value(".set-reps"),duration:value(".set-duration"),effort:value(".effort-rating"),done:value(".set-done")};
+  });
+ });
+ if(typeof window.persist==="function")window.persist();
+}
+document.addEventListener("click",function(e){
+ var open=e.target.closest("#gnWorkoutStructure .gn-exercise-actions button.primary");
+ if(open){
+  var card=open.closest(".exercise");
+  if(card&&card.classList.contains("gn-entry-open")&&!card.querySelector(".gn-save-entry-now")){
+   var save=document.createElement("button");save.type="button";save.className="gn-save-entry-now";save.textContent="Invoer bewaren ✓";
+   save.addEventListener("click",function(){saveDrafts();save.textContent="Bewaard ✓";if(typeof window.toast==="function")window.toast("Gewicht en herhalingen bewaard")});
+   card.querySelector(".gn-exercise-actions").appendChild(save);
+  }
+ }
+ var saveButton=e.target.closest("#gnWorkoutStructure .gn-save-entry-now");
+ if(saveButton){e.preventDefault();e.stopPropagation();saveDrafts()}
+},true);
+document.addEventListener("input",function(e){
+ if(!e.target.matches("#gnWorkoutStructure .set-entry input:not([type=checkbox])"))return;
+ var row=e.target.closest(".set-entry"),check=row&&row.querySelector(".set-done");
+ if(check)check.checked=true;
+ saveDrafts();
+});
+document.addEventListener("change",function(e){
+ if(e.target.matches("#gnWorkoutStructure .set-entry input"))saveDrafts();
+});
+window.addEventListener("pagehide",saveDrafts);
+document.addEventListener("click",function(e){if(e.target.closest("#complete"))saveDrafts()},true);
+})();
+</script>
