@@ -98,7 +98,7 @@ if("serviceWorker"in navigator)window.addEventListener("load",function(){navigat
   document.getElementById("complete").onclick=function(){
     var date=new Date().toLocaleDateString("nl-NL"),saved=0,invalid=false,entries=[];
     document.querySelectorAll("#exercises .exercise[data-exercise]").forEach(function(card){
-      var enabled=card.querySelector(".exercise-enabled");if(!enabled||!enabled.checked)return;
+      var enabled=card.querySelector(".exercise-enabled");if(state.programMode!=="training"&&(!enabled||!enabled.checked))return;
       var rows=Array.from(card.querySelectorAll(".setlog > div")),sets=[];
       rows.forEach(function(row){
         var weightText=row.querySelector(".set-weight").value.trim(),repsText=row.querySelector(".set-reps").value.trim();
