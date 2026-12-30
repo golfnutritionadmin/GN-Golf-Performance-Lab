@@ -353,7 +353,7 @@ body.training-active #stickyProgramBar{display:none!important}
 <div class="section"><h2>Ontwikkeling in de tijd</h2></div><div class="panel" id="assessmentHistory"><p class="muted">Nog geen fysieke metingen geregistreerd.</p></div>
 </section>
 <section id="progress" class="page"><div class="section"><div class="eyebrow">Jouw ontwikkeling</div><h2>Mijn voortgang</h2></div><div class="grid" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><strong id="sessions">0</strong><small>Trainingen afgerond</small></div><div class="stat"><strong id="ch">—</strong><small>Clubhead speed (mph)</small></div><div class="stat"><strong id="carry">—</strong><small>Carry (m)</small></div></div><div class="section"><h2>Golfmetingen toevoegen</h2></div><div class="panel"><div class="formgrid"><div class="field"><label>Clubhead speed (mph)</label><input id="mch" type="number" min="0" step=".1" placeholder="Bijv. 98"></div><div class="field"><label>Ball speed (mph)</label><input id="mball" type="number" min="0" step=".1" placeholder="Bijv. 145"></div><div class="field"><label>Carry (meter)</label><input id="mcarry" type="number" min="0" step="1" placeholder="Bijv. 220"></div></div><div class="actions"><button class="btn" id="saveMetric">Meting opslaan</button><button class="btn dark" id="export">Exporteer gegevens</button><label class="btn dark" for="importFile">Importeer gegevens</label><input class="hidden" id="importFile" type="file" accept="application/json"></div></div><div class="section"><h2>Golfdata koppelen</h2><p class="muted">Importeer je slagen uit Garmin Golf of een beschikbaar TrackMan-bestand. De app bewaart de bron en datum bij iedere meting.</p></div><div class="panel golf-import-panel"><div class="golf-import-option"><b>Garmin Approach R10</b><p class="muted">Exporteer in Garmin Golf een Driving Range-sessie als CSV en importeer dat bestand hier.</p><label class="btn dark" for="garminCsvFile">Importeer Garmin CSV</label><input id="garminCsvFile" class="hidden" type="file" accept=".csv,text/csv"></div><div class="golf-import-option"><b>TrackMan</b><p class="muted">Importeer een CSV-export als je TrackMan-account of rapport die aanbiedt. Er is geen algemene klant-API beschikbaar.</p><label class="btn dark" for="trackmanCsvFile">Importeer TrackMan CSV</label><input id="trackmanCsvFile" class="hidden" type="file" accept=".csv,text/csv"></div><p class="muted golf-import-note">Ook zonder automatische koppeling kun je handmatig metingen toevoegen. Een directe Garmin-koppeling vraagt officiële partnergoedkeuring; TrackMan biedt geen API-toegang aan klanten.</p></div><div class="section"><h2>Geïmporteerde golfmetingen</h2></div><div class="panel" id="golfDataHistory"><p class="muted">Nog geen golfdata geïmporteerd.</p></div><div class="section"><h2>Trainingshistorie</h2></div><div class="panel" id="history"><p class="muted">Nog geen trainingen geregistreerd.</p></div></section>
-<section id="about" class="page"><div class="section"><div class="eyebrow">Onze aanpak</div><h2>Van golfdoel naar fysieke training</h2></div><div class="panel"><p>GN Golf Performance Lab helpt golfers om een sterk lichaam op te bouwen en zo lang mogelijk met plezier te blijven golfen. Duurzame spieropbouw en corekracht vormen de basis. Krachttraining helpt spiermassa en functionele kracht op te bouwen en te behouden, juist naarmate je ouder wordt. Daarom bevat ieder programma spierversterkende oefeningen en romptraining, aangevuld met golfgerichte accenten zoals rotatie, balans en mobiliteit.</p><p>De insteek is niet zo zwaar mogelijk trainen. We bouwen beheerst op met een passende weerstand, goede techniek, voldoende herstel en progressie die aansluit op wat je daadwerkelijk presteert. Je registreert per oefening het gewicht en de herhalingen per set. Die trainingshistorie helpt om volgende programma's beter af te stemmen.</p><p><b>Belangrijk:</b> fysieke training is één onderdeel van golfprestatie. Techniek, materiaal, herstel, voeding en individuele belastbaarheid spelen eveneens een rol.</p><p>De huidige versie gebruikt een beperkte voorbeeldbibliotheek en vaste selectieregels. Het is geen medische screening, diagnose of individueel medisch advies. Oefenkeuze en dosering moeten vóór commercieel gebruik inhoudelijk worden gevalideerd door een gekwalificeerde golf-fitnessdeskundige.</p></div></section><footer class="muted" style="text-align:center;margin-top:28px;font-size:11px">GN Golf Performance Lab · Testversie 0.68 · KIC-layout · Je gegevens blijven lokaal op dit apparaat.</footer></main><nav class="kic-bottom-nav gn-main-nav" aria-label="Hoofdnavigatie"><button class="active" data-page="builder"><span class="kic-nav-icon">⌂</span><small>Home</small></button><button data-page="programs"><span class="kic-nav-icon">▤</span><small>Programs</small></button><button data-page="gnPlanner"><span class="kic-nav-icon">▦</span><small>Planner</small></button><button data-page="progress"><span class="kic-nav-icon">▥</span><small>Progress</small></button><button data-page="assessment"><span class="kic-nav-icon">◎</span><small>Profile</small></button></nav><div id="toast" class="toast hidden" role="alert" aria-live="assertive"></div>
+<section id="about" class="page"><div class="section"><div class="eyebrow">Onze aanpak</div><h2>Van golfdoel naar fysieke training</h2></div><div class="panel"><p>GN Golf Performance Lab helpt golfers om een sterk lichaam op te bouwen en zo lang mogelijk met plezier te blijven golfen. Duurzame spieropbouw en corekracht vormen de basis. Krachttraining helpt spiermassa en functionele kracht op te bouwen en te behouden, juist naarmate je ouder wordt. Daarom bevat ieder programma spierversterkende oefeningen en romptraining, aangevuld met golfgerichte accenten zoals rotatie, balans en mobiliteit.</p><p>De insteek is niet zo zwaar mogelijk trainen. We bouwen beheerst op met een passende weerstand, goede techniek, voldoende herstel en progressie die aansluit op wat je daadwerkelijk presteert. Je registreert per oefening het gewicht en de herhalingen per set. Die trainingshistorie helpt om volgende programma's beter af te stemmen.</p><p><b>Belangrijk:</b> fysieke training is één onderdeel van golfprestatie. Techniek, materiaal, herstel, voeding en individuele belastbaarheid spelen eveneens een rol.</p><p>De huidige versie gebruikt een beperkte voorbeeldbibliotheek en vaste selectieregels. Het is geen medische screening, diagnose of individueel medisch advies. Oefenkeuze en dosering moeten vóór commercieel gebruik inhoudelijk worden gevalideerd door een gekwalificeerde golf-fitnessdeskundige.</p></div></section><footer class="muted" style="text-align:center;margin-top:28px;font-size:11px">GN Golf Performance Lab · Testversie 0.69 · KIC-layout · Je gegevens blijven lokaal op dit apparaat.</footer></main><nav class="kic-bottom-nav gn-main-nav" aria-label="Hoofdnavigatie"><button class="active" data-page="builder"><span class="kic-nav-icon">⌂</span><small>Home</small></button><button data-page="programs"><span class="kic-nav-icon">▤</span><small>Programs</small></button><button data-page="gnPlanner"><span class="kic-nav-icon">▦</span><small>Planner</small></button><button data-page="progress"><span class="kic-nav-icon">▥</span><small>Progress</small></button><button data-page="assessment"><span class="kic-nav-icon">◎</span><small>Profile</small></button></nav><div id="toast" class="toast hidden" role="alert" aria-live="assertive"></div>
 <script src="/exercise-library.js"></script>
 <script>
 var DB=window.GN_LIBRARY.goals;var EXERCISES=window.GN_LIBRARY.exercises;Object.keys(DB).forEach(function(k){["goblet","row","deadbug","pallof","hipbridge"].forEach(function(id){if(DB[k].exerciseIds.indexOf(id)<0)DB[k].exerciseIds.push(id)})});
@@ -802,4 +802,61 @@ var originalSticky=window.updateStickyProgramBar;
 if(typeof originalSticky==="function"){window.updateStickyProgramBar=function(){originalSticky();if(state.programMode==="training")syncWorkoutPlayer()}}
 renderPlanner();addDetailButtons();
 })();
-</script></body></html>
+</script>
+<style id="gn-mobile-navigation-and-set-entry-fix">
+/* iPhone Safari: keep all five navigation destinations above the browser toolbar. */
+.kic-bottom-nav.gn-main-nav{position:fixed;left:0;right:0;bottom:calc(54px + env(safe-area-inset-bottom));min-height:66px;padding:8px 8px 9px;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;box-shadow:0 -8px 28px rgba(0,0,0,.24)}
+@media(display-mode:standalone){.kic-bottom-nav.gn-main-nav{bottom:0;padding-bottom:calc(9px + env(safe-area-inset-bottom))}}
+@media(min-width:701px){.kic-bottom-nav.gn-main-nav{bottom:0}}
+.wrap{padding-bottom:176px!important}
+.kic-bottom-nav.gn-main-nav button{min-height:48px;min-width:0;padding:5px 1px;touch-action:manipulation}
+.kic-bottom-nav.gn-main-nav .kic-nav-icon{font-size:20px}
+.kic-bottom-nav.gn-main-nav small{font-size:10px;white-space:nowrap}
+body.training-active .wrap{padding-bottom:190px!important}
+body.training-active #program .setlog{display:grid!important;grid-template-columns:1fr!important;gap:8px}
+body.training-active #program .set-head{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 28px;gap:7px;align-items:center;padding:0 8px;color:#bdcbbf;font-size:10px;font-weight:800;letter-spacing:.04em}
+body.training-active #program .set-entry{display:grid!important;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 28px!important;gap:7px;align-items:center;padding:9px!important;margin:0!important;min-width:0}
+body.training-active #program .set-entry>b{grid-column:auto;margin:0;color:#c8ed75;font-size:13px}
+body.training-active #program .set-entry input:not([type=checkbox]){width:100%;min-width:0;min-height:44px;margin:0!important;padding:9px 7px!important;text-align:center;font-size:16px!important;font-variant-numeric:tabular-nums}
+body.training-active #program .set-entry .set-complete-label{display:flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:0}
+body.training-active #program .set-entry .set-done{width:23px;height:23px;margin:0;accent-color:#c8ed75}
+body.training-active #program .set-head span:first-child{text-align:center}
+body.training-active #program .set-entry:focus-within{border-color:#c8ed75;box-shadow:0 0 0 2px #c8ed7522}
+#gnWorkoutPlayer .gn-workout-controls button,#gnWorkoutPlayer .gn-rest-panel button{min-height:44px;touch-action:manipulation}
+@media(max-width:390px){body.training-active #program .set-head,body.training-active #program .set-entry{grid-template-columns:23px minmax(0,1fr) minmax(0,1fr) 25px!important;gap:5px}body.training-active #program .set-entry input:not([type=checkbox]){padding:8px 4px!important}}
+</style>
+<script id="gn-mobile-entry-reliability">
+(function(){
+"use strict";
+function flushDrafts(){
+ if(!window.state||!state.activeSession||state.programMode!=="training")return;
+ state.activeSession.draft=state.activeSession.draft||{};
+ document.querySelectorAll("#exercises .exercise[data-exercise]").forEach(function(card){
+  var id=card.dataset.exercise,log=card.querySelector(".setlog");if(!log)return;
+  state.activeSession.draft[id]=Array.from(log.querySelectorAll(".set-entry")).map(function(row){
+   function val(sel){var el=row.querySelector(sel);return el?(el.type==="checkbox"?el.checked:el.value):""}
+   return {weight:val(".set-weight"),resistance:val(".set-resistance"),reps:val(".set-reps"),duration:val(".set-duration"),effort:val(".effort-rating"),done:val(".set-done")};
+  });
+ });
+ if(typeof persist==="function")persist();
+}
+document.addEventListener("input",function(e){if(e.target.matches("#exercises .set-entry input"))flushDrafts()});
+document.addEventListener("change",function(e){if(e.target.matches("#exercises .set-entry input"))flushDrafts()});
+document.addEventListener("focusout",function(e){if(e.target.matches("#exercises .set-entry input"))flushDrafts()});
+window.addEventListener("pagehide",flushDrafts);
+document.addEventListener("visibilitychange",function(){if(document.hidden)flushDrafts()});
+/* Give the user a clear save checkpoint before navigating to another exercise. */
+var oldSync=window.syncWorkoutPlayer;
+function addSaveCheckpoint(){
+ var player=document.getElementById("gnWorkoutPlayer");if(!player||player.querySelector("[data-save-draft]"))return;
+ var b=document.createElement("button");b.type="button";b.dataset.saveDraft="1";b.textContent="Invoer bewaren";b.style.cssText="width:100%;min-height:42px;margin-top:10px;border:1px solid #536a59;border-radius:10px;background:#29392e;color:#c8ed75;font-weight:800";
+ b.addEventListener("click",function(){flushDrafts();b.textContent="Bewaard ✓";setTimeout(function(){if(b.isConnected)b.textContent="Invoer bewaren"},1600)});
+ player.appendChild(b);
+}
+var observer=new MutationObserver(addSaveCheckpoint);
+observer.observe(document.body,{childList:true,subtree:true});
+document.addEventListener("click",function(e){if(e.target.closest("#complete"))flushDrafts()});
+setTimeout(addSaveCheckpoint,0);
+})();
+</script>
+</body></html>
