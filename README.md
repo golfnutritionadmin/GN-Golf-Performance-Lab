@@ -1,9 +1,15 @@
-# GN Golf Performance Lab — testversie 0.8
+# GN Golf Performance Lab — testversie 0.9
 
 Zelfstandige mobiele webapp/PWA, gehost als aparte Render Static Site.
 
 ## Testen
 Open https://gn-golf-performance-lab.onrender.com op iPhone/iPad in Safari. Kies Deel → Zet op beginscherm om de webapp als icoon toe te voegen.
+
+## v0.9
+- Trainingsregistratie gecontroleerd en aangescherpt: alleen gebruikte sets met minimaal één herhaling worden opgeslagen.
+- Ongeldige of half ingevulde sets blokkeren het opslaan met een duidelijke melding.
+- Na opslaan worden invoervelden leeggemaakt om onbedoeld dubbel registreren te beperken; de trainingshistorie blijft bewaard.
+- De oefenkaart blijft per oefening uitklapbaar voor instructies, setregistratie en progressieadvies.
 
 ## v0.8
 - Eerste fysieke nulmeting toegevoegd: 30-seconden stoel-opstaan, eenbenige balans links/rechts en side plank links/rechts.
