@@ -1,10 +1,14 @@
-# GN Golf Performance Lab — testversie 0.16
+# GN Golf Performance Lab — testversie 0.17
 
 
 Zelfstandige mobiele webapp/PWA, gehost als aparte Render Static Site.
 
 ## Testen
 Open https://gn-golf-performance-lab.onrender.com op iPhone/iPad in Safari. Kies Deel → Zet op beginscherm om de webapp als icoon toe te voegen.
+
+## v0.17
+- Demonstratievideo’s uitgebreid naar meer oefeningen, direct ingesloten in de oefenkaart.
+- Bij een aantal basisoefeningen krijgen beginners een indicatieve startbelasting uit een gepubliceerde beginnerstraining; dit blijft een kalibratie-startpunt, geen persoonlijk voorschrift.
 
 ## v0.16
 - Trainingsprofiel heeft een aparte opslagknop en duidelijke opgeslagen/niet-opgeslagen status.
