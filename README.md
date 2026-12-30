@@ -1,4 +1,4 @@
-# GN Golf Performance Lab — testversie 0.36
+# GN Golf Performance Lab — testversie 0.54
 
 
 Zelfstandige mobiele webapp/PWA, gehost als aparte Render Static Site.
@@ -6,10 +6,15 @@ Zelfstandige mobiele webapp/PWA, gehost als aparte Render Static Site.
 ## Testen
 Open https://gn-golf-performance-lab.onrender.com op iPhone/iPad in Safari. Kies Deel → Zet op beginscherm om de webapp als icoon toe te voegen.
 
-## v0.36
-- Per trainingsset afzonderlijk afvinken; alleen afgevinkte sets worden in de trainingshistorie opgeslagen.
-- Oefeningen binnen een opgeslagen programma kunnen worden vervangen door een alternatief met gedeelde trainingsfocus/bewegingsdoelen en passende apparatuur.
-- Oefenvervangingen worden bewaard in het aangepaste programma.
+## v0.54
+- Vrij toegankelijke oefenbibliotheek: alle oefeningen bekijken, zoeken en filteren zonder profiel of persoonlijke gegevens.
+- Oefendetails tonen uitvoering, golfrelevantie, apparatuur, niveau en algemene richtlijnen.
+- Persoonlijke gegevens worden pas gevraagd wanneer de gebruiker een persoonlijk programma wil genereren.
+- Golfdoelen kunnen worden verkend en gekozen zonder eerst een profiel op te slaan.
+- Bestaande trainingsregistratie, oefenvervanging, voortgang, nulmeting en golfdata-import behouden.
+
+## v0.53
+- Bestaande workout- en trainingsfunctionaliteit behouden.
 
 ## v0.17
 - Demonstratievideo’s uitgebreid naar meer oefeningen, direct ingesloten in de oefenkaart.
