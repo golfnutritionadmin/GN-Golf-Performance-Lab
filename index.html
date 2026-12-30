@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101312"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon.svg"><title>GN Golf Performance Lab</title><style>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#101312"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon.svg"><title>GN Golf Performance Lab</title><style>
 :root{--g:#174b38;--lime:#c8ed75;--bg:#f4f7f2;--ink:#17231e;--muted:#6b786f;--line:#e1e8df}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}.top{background:#153d2e;color:white;padding:18px max(18px,calc((100vw - 1080px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.04em}.brand img{width:180px;height:96px;display:block;object-fit:contain;background:transparent;border-radius:0;padding:0}.brand small{display:block;color:#c5d6cc;font-size:10px;letter-spacing:.15em;margin-top:3px}.nav{display:flex;gap:6px}.nav button{background:transparent;color:#e5eee7;border:0;padding:9px 12px;border-radius:9px}.nav button.active{background:#ffffff24}.wrap{max-width:1080px;margin:auto;padding:24px 16px 70px}.hero{background:linear-gradient(120deg,#153d2e,#286044);border-radius:20px;padding:28px;color:white}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:12px 0}.hero p{color:#d8e6dc;max-width:650px}.eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#64806c;font-weight:800}.hero .eyebrow{color:#c8ed75}.btn{border:0;border-radius:10px;padding:12px 16px;background:var(--lime);font-weight:800;color:#173d2e}.btn.dark{background:var(--g);color:white}.section{margin:26px 0 12px}.section h2{margin:4px 0;font-size:23px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.goal,.panel,.exercise,.stat{background:white;border:1px solid var(--line);border-radius:14px}.goal{padding:16px;text-align:left;min-height:120px;cursor:pointer}.goal.selected{border:2px solid #347451;background:#f1f8ef}.goal b{display:block;margin:7px 0 3px}.goal span{font-size:24px}.goal small{color:var(--muted)}.panel{padding:18px}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:6px}.field select,.field input{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:white}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.layout{display:grid;grid-template-columns:1.3fr .7fr;gap:15px;margin-top:16px}.exercise{display:flex;gap:12px;padding:13px;margin:10px 0;align-items:center}.emoji{font-size:28px}.exercise h3{font-size:15px;margin:0}.exercise p{font-size:12px;color:var(--muted);margin:3px 0}.dose{margin-left:auto;text-align:right;font-size:12px;font-weight:800;white-space:nowrap}.exercise-video{width:100%;margin:12px 0}.video-label{font-size:12px;font-weight:800;margin-bottom:6px}.exercise-video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#111}.why{background:#f0f6ee;border-radius:10px;padding:12px;margin-top:12px;font-size:13px}.page{display:none}.page.active{display:block}.stat{padding:15px}.stat strong{font-size:27px;display:block}.stat small{color:var(--muted)}.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.log{padding:12px 0;border-bottom:1px solid var(--line)}.note{font-size:12px;background:#fff8ed;padding:12px;border-left:3px solid #d5a35b;margin-top:15px} .toast{position:fixed;z-index:2147483647;top:50%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:min(90vw,520px);box-sizing:border-box;background:#173d2e;color:#fff;padding:18px 22px;border:1px solid rgba(255,255,255,.2);border-radius:16px;box-shadow:0 20px 70px rgba(0,0,0,.65);font-size:15px;font-weight:800;line-height:1.45;text-align:center;pointer-events:none}.toast:not(.hidden):before{content:"";position:fixed;inset:-100vh -100vw;background:rgba(0,0,0,.52);z-index:-1;pointer-events:none}.hidden{display:none!important}@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.fields,.layout,.formgrid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.nav{width:100%}.nav button{padding:8px}.wrap{padding:18px 12px 50px}}
 
 /* GN schedule and golf data integration UI */
@@ -353,7 +353,7 @@ body.training-active #stickyProgramBar{display:none!important}
 <div class="section"><h2>Ontwikkeling in de tijd</h2></div><div class="panel" id="assessmentHistory"><p class="muted">Nog geen fysieke metingen geregistreerd.</p></div>
 </section>
 <section id="progress" class="page"><div class="section"><div class="eyebrow">Jouw ontwikkeling</div><h2>Mijn voortgang</h2></div><div class="grid" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><strong id="sessions">0</strong><small>Trainingen afgerond</small></div><div class="stat"><strong id="ch">—</strong><small>Clubhead speed (mph)</small></div><div class="stat"><strong id="carry">—</strong><small>Carry (m)</small></div></div><div class="section"><h2>Golfmetingen toevoegen</h2></div><div class="panel"><div class="formgrid"><div class="field"><label>Clubhead speed (mph)</label><input id="mch" type="number" min="0" step=".1" placeholder="Bijv. 98"></div><div class="field"><label>Ball speed (mph)</label><input id="mball" type="number" min="0" step=".1" placeholder="Bijv. 145"></div><div class="field"><label>Carry (meter)</label><input id="mcarry" type="number" min="0" step="1" placeholder="Bijv. 220"></div></div><div class="actions"><button class="btn" id="saveMetric">Meting opslaan</button><button class="btn dark" id="export">Exporteer gegevens</button><label class="btn dark" for="importFile">Importeer gegevens</label><input class="hidden" id="importFile" type="file" accept="application/json"></div></div><div class="section"><h2>Golfdata koppelen</h2><p class="muted">Importeer je slagen uit Garmin Golf of een beschikbaar TrackMan-bestand. De app bewaart de bron en datum bij iedere meting.</p></div><div class="panel golf-import-panel"><div class="golf-import-option"><b>Garmin Approach R10</b><p class="muted">Exporteer in Garmin Golf een Driving Range-sessie als CSV en importeer dat bestand hier.</p><label class="btn dark" for="garminCsvFile">Importeer Garmin CSV</label><input id="garminCsvFile" class="hidden" type="file" accept=".csv,text/csv"></div><div class="golf-import-option"><b>TrackMan</b><p class="muted">Importeer een CSV-export als je TrackMan-account of rapport die aanbiedt. Er is geen algemene klant-API beschikbaar.</p><label class="btn dark" for="trackmanCsvFile">Importeer TrackMan CSV</label><input id="trackmanCsvFile" class="hidden" type="file" accept=".csv,text/csv"></div><p class="muted golf-import-note">Ook zonder automatische koppeling kun je handmatig metingen toevoegen. Een directe Garmin-koppeling vraagt officiële partnergoedkeuring; TrackMan biedt geen API-toegang aan klanten.</p></div><div class="section"><h2>Geïmporteerde golfmetingen</h2></div><div class="panel" id="golfDataHistory"><p class="muted">Nog geen golfdata geïmporteerd.</p></div><div class="section"><h2>Trainingshistorie</h2></div><div class="panel" id="history"><p class="muted">Nog geen trainingen geregistreerd.</p></div></section>
-<section id="about" class="page"><div class="section"><div class="eyebrow">Onze aanpak</div><h2>Van golfdoel naar fysieke training</h2></div><div class="panel"><p>GN Golf Performance Lab helpt golfers om een sterk lichaam op te bouwen en zo lang mogelijk met plezier te blijven golfen. Duurzame spieropbouw en corekracht vormen de basis. Krachttraining helpt spiermassa en functionele kracht op te bouwen en te behouden, juist naarmate je ouder wordt. Daarom bevat ieder programma spierversterkende oefeningen en romptraining, aangevuld met golfgerichte accenten zoals rotatie, balans en mobiliteit.</p><p>De insteek is niet zo zwaar mogelijk trainen. We bouwen beheerst op met een passende weerstand, goede techniek, voldoende herstel en progressie die aansluit op wat je daadwerkelijk presteert. Je registreert per oefening het gewicht en de herhalingen per set. Die trainingshistorie helpt om volgende programma's beter af te stemmen.</p><p><b>Belangrijk:</b> fysieke training is één onderdeel van golfprestatie. Techniek, materiaal, herstel, voeding en individuele belastbaarheid spelen eveneens een rol.</p><p>De huidige versie gebruikt een beperkte voorbeeldbibliotheek en vaste selectieregels. Het is geen medische screening, diagnose of individueel medisch advies. Oefenkeuze en dosering moeten vóór commercieel gebruik inhoudelijk worden gevalideerd door een gekwalificeerde golf-fitnessdeskundige.</p></div></section><footer class="muted" style="text-align:center;margin-top:28px;font-size:11px">GN Golf Performance Lab · Testversie 0.69 · KIC-layout · Je gegevens blijven lokaal op dit apparaat.</footer></main><nav class="kic-bottom-nav gn-main-nav" aria-label="Hoofdnavigatie"><button class="active" data-page="builder"><span class="kic-nav-icon">⌂</span><small>Home</small></button><button data-page="programs"><span class="kic-nav-icon">▤</span><small>Programs</small></button><button data-page="gnPlanner"><span class="kic-nav-icon">▦</span><small>Planner</small></button><button data-page="progress"><span class="kic-nav-icon">▥</span><small>Progress</small></button><button data-page="assessment"><span class="kic-nav-icon">◎</span><small>Profile</small></button></nav><div id="toast" class="toast hidden" role="alert" aria-live="assertive"></div>
+<section id="about" class="page"><div class="section"><div class="eyebrow">Onze aanpak</div><h2>Van golfdoel naar fysieke training</h2></div><div class="panel"><p>GN Golf Performance Lab helpt golfers om een sterk lichaam op te bouwen en zo lang mogelijk met plezier te blijven golfen. Duurzame spieropbouw en corekracht vormen de basis. Krachttraining helpt spiermassa en functionele kracht op te bouwen en te behouden, juist naarmate je ouder wordt. Daarom bevat ieder programma spierversterkende oefeningen en romptraining, aangevuld met golfgerichte accenten zoals rotatie, balans en mobiliteit.</p><p>De insteek is niet zo zwaar mogelijk trainen. We bouwen beheerst op met een passende weerstand, goede techniek, voldoende herstel en progressie die aansluit op wat je daadwerkelijk presteert. Je registreert per oefening het gewicht en de herhalingen per set. Die trainingshistorie helpt om volgende programma's beter af te stemmen.</p><p><b>Belangrijk:</b> fysieke training is één onderdeel van golfprestatie. Techniek, materiaal, herstel, voeding en individuele belastbaarheid spelen eveneens een rol.</p><p>De huidige versie gebruikt een beperkte voorbeeldbibliotheek en vaste selectieregels. Het is geen medische screening, diagnose of individueel medisch advies. Oefenkeuze en dosering moeten vóór commercieel gebruik inhoudelijk worden gevalideerd door een gekwalificeerde golf-fitnessdeskundige.</p></div></section><footer class="muted" style="text-align:center;margin-top:28px;font-size:11px">GN Golf Performance Lab · Testversie 0.70 · KIC-layout · Je gegevens blijven lokaal op dit apparaat.</footer></main><nav class="kic-bottom-nav gn-main-nav" aria-label="Hoofdnavigatie"><button class="active" data-page="builder"><span class="kic-nav-icon">⌂</span><small>Home</small></button><button data-page="programs"><span class="kic-nav-icon">▤</span><small>Programs</small></button><button data-page="gnPlanner"><span class="kic-nav-icon">▦</span><small>Planner</small></button><button data-page="progress"><span class="kic-nav-icon">▥</span><small>Progress</small></button><button data-page="assessment"><span class="kic-nav-icon">◎</span><small>Profile</small></button></nav><div id="toast" class="toast hidden" role="alert" aria-live="assertive"></div>
 <script src="/exercise-library.js"></script>
 <script>
 var DB=window.GN_LIBRARY.goals;var EXERCISES=window.GN_LIBRARY.exercises;Object.keys(DB).forEach(function(k){["goblet","row","deadbug","pallof","hipbridge"].forEach(function(id){if(DB[k].exerciseIds.indexOf(id)<0)DB[k].exerciseIds.push(id)})});
@@ -860,3 +860,78 @@ setTimeout(addSaveCheckpoint,0);
 })();
 </script>
 </body></html>
+<style id="gn-training-focus-fix-070">
+/* During a workout, remove persistent chrome that covered the exercise controls. */
+body.training-active .gn-main-nav{display:none!important}
+body.training-active #stickyProgramBar{display:none!important}
+body.training-active #complete{
+ position:static!important;inset:auto!important;bottom:auto!important;left:auto!important;right:auto!important;
+ display:flex!important;width:100%!important;max-width:100%;margin:16px 0 8px!important;
+ min-height:52px;justify-content:center;align-items:center;border-radius:13px;
+}
+body.training-active .wrap{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
+body.training-active #program{padding-bottom:18px!important}
+body.training-active #gnWorkoutPlayer{margin-bottom:14px}
+body.training-active #gnWorkoutPlayer [data-save-draft]{
+ display:block;width:100%;min-height:48px;margin:12px 0 0!important;
+ border:1px solid #718b69!important;border-radius:12px!important;
+ background:#c8ed75!important;color:#173d2e!important;font-size:15px;font-weight:850;
+}
+body.training-active #program .set-entry input,
+body.training-active #program input,
+body.training-active #program select,
+body.training-active #gnWorkoutPlayer button{font-size:16px!important;touch-action:manipulation}
+body.training-active #program .set-entry input:not([type=checkbox]){min-height:48px!important}
+body.training-active #program .set-entry .set-complete-label{min-height:48px!important}
+body.training-active #program .set-entry .set-done{width:25px!important;height:25px!important}
+html,body{overscroll-behavior-y:contain}
+button,a,input,select,textarea{touch-action:manipulation}
+@media(max-width:700px){
+ body.training-active .wrap{padding-left:10px!important;padding-right:10px!important}
+ body.training-active #program{margin:0!important}
+ body.training-active #program .panel{padding:12px!important}
+}
+</style>
+<script id="gn-training-focus-fix-070-js">
+(function(){
+"use strict";
+function placeSaveControl(){
+ var player=document.getElementById("gnWorkoutPlayer");
+ if(!player)return;
+ var save=player.querySelector("[data-save-draft]");
+ if(save){
+  var controls=player.querySelector(".gn-workout-controls");
+  if(controls&&save.previousElementSibling!==controls)controls.after(save);
+  save.textContent="Bewaar invoer";
+  save.setAttribute("aria-label","Bewaar ingevoerd gewicht en herhalingen");
+ }
+}
+var mo=new MutationObserver(placeSaveControl);
+mo.observe(document.body,{childList:true,subtree:true});
+document.addEventListener("input",function(e){
+ if(!document.body.classList.contains("training-active")||!e.target.matches("#program .set-entry input"))return;
+ var save=document.querySelector("#gnWorkoutPlayer [data-save-draft]");
+ if(save){save.textContent="Automatisch bewaard ✓";save.style.background="#263c2c";save.style.color="#c8ed75"}
+});
+document.addEventListener("change",function(e){
+ if(!document.body.classList.contains("training-active")||!e.target.matches("#program .set-entry input"))return;
+ var save=document.querySelector("#gnWorkoutPlayer [data-save-draft]");
+ if(save){save.textContent="Automatisch bewaard ✓";save.style.background="#263c2c";save.style.color="#c8ed75"}
+});
+document.addEventListener("click",function(e){
+ var save=e.target.closest("#gnWorkoutPlayer [data-save-draft]");
+ if(!save)return;
+ if(typeof window.persist==="function")window.persist();
+ save.textContent="Invoer opgeslagen ✓";
+ save.style.background="#263c2c";save.style.color="#c8ed75";
+});
+/* iOS Safari can otherwise pinch-zoom despite the viewport setting. */
+["gesturestart","gesturechange","gestureend"].forEach(function(type){
+ document.addEventListener(type,function(e){if(document.body.classList.contains("training-active"))e.preventDefault()},{passive:false});
+});
+document.addEventListener("touchmove",function(e){
+ if(document.body.classList.contains("training-active")&&e.touches&&e.touches.length>1)e.preventDefault();
+},{passive:false});
+placeSaveControl();
+})();
+</script>
