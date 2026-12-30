@@ -1,10 +1,18 @@
-# GN Golf Performance Lab — testversie 0.59
+# GN Golf Performance Lab — testversie 0.60
 
 
 Zelfstandige mobiele webapp/PWA, gehost als aparte Render Static Site.
 
 ## Testen
 Open https://gn-golf-performance-lab.onrender.com op iPhone/iPad in Safari. Kies Deel → Zet op beginscherm om de webapp als icoon toe te voegen.
+
+## v0.60
+- Mobiele navigatie, typografie, kaarten, formulieren en tussenruimtes opnieuw op elkaar afgestemd.
+- Actieve training heeft een vaste setkop met Set / Reps / Weight / afronden; tijd- en weerstandsvarianten hebben passende kolommen.
+- De knop 'Training afronden' staat nu in de trainingsweergave en blijft bereikbaar.
+- Ingevoerde setgegevens worden tijdens de training lokaal als concept opgeslagen en bij hervatten hersteld.
+- Timer pauzeert wanneer de webapp naar de achtergrond gaat en hervat bij terugkeer.
+- Versienummer en service-worker-cache bijgewerkt.
 
 ## v0.59
 - Actieve training heeft nu een aparte donkere, compacte workoutweergave op mobiel.
