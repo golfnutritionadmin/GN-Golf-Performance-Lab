@@ -53,7 +53,7 @@ if("serviceWorker"in navigator)window.addEventListener("load",function(){navigat
       var ex=EXERCISES[id],target=parseInt((ex.reps.match(/\d+/)||["8"])[0],10)||8;
       var logs=state.exerciseLogs.filter(function(l){return l.id===id}),last=logs[logs.length-1];
       var targetReached=last&&last.sets.length>0&&last.sets.every(function(z){return z.reps>=target});var hint=last?(targetReached?"Je haalde vorige keer alle doelherhalingen. Als de uitvoering technisch goed en comfortabel was, kun je een kleine stap in gewicht proberen (circa 2–5%).": "Vorige keer: "+last.sets.map(function(z){return (z.weight?z.weight+" kg × ":"")+z.reps+" reps"}).join(" · ")+". Houd het gewicht gelijk en bouw eerst herhalingen op."): "Kies een gewicht waarmee je alle herhalingen gecontroleerd uitvoert.";
-      var head=document.createElement("label");head.className="exercise-select";head.innerHTML='<input class="exercise-enabled" type="checkbox" checked> Meenemen in training';
+      var head=document.createElement("label");head.className="exercise-select";head.innerHTML='<input class="exercise-enabled" type="checkbox"> Meenemen in training';
       card.insertBefore(head,card.firstChild);
       var hintEl=document.createElement("div");hintEl.className="progress-hint";hintEl.textContent=hint;card.appendChild(hintEl);
       var log=document.createElement("div");log.className="setlog";
@@ -102,7 +102,7 @@ if("serviceWorker"in navigator)window.addEventListener("load",function(){navigat
       section.appendChild(line);
     });host.appendChild(section);
   };
-  var generate=document.getElementById("generate");generate.addEventListener("click",function(){setTimeout(decorate,0)});
+  var generate=document.getElementById("generate");generate.onclick=function(){renderPlan();decorate();document.getElementById("program").scrollIntoView({behavior:"smooth",block:"start"})};
   if(state.exerciseLogs.length)persist();
 })();
 </script><script>
