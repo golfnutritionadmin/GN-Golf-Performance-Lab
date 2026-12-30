@@ -1279,3 +1279,22 @@ window.addEventListener("pagehide",saveDrafts);
 document.addEventListener("click",function(e){if(e.target.closest("#complete"))saveDrafts()},true);
 })();
 </script>
+<style id="gn-save-entry-visibility-074b">
+#gnWorkoutStructure .exercise:not(.gn-entry-open) .gn-save-entry-now{display:none!important}
+#gnWorkoutStructure .exercise.gn-entry-open .gn-save-entry-now{display:inline-flex!important}
+</style>
+<script id="gn-save-entry-after-toggle-074b">
+document.addEventListener("click",function(e){
+ var open=e.target.closest("#gnWorkoutStructure .gn-exercise-actions button.primary");
+ if(!open)return;
+ var card=open.closest(".exercise");
+ if(!card)return;
+ setTimeout(function(){
+  if(card.classList.contains("gn-entry-open")&&!card.querySelector(".gn-save-entry-now")){
+   var save=document.createElement("button");save.type="button";save.className="gn-save-entry-now";save.textContent="Invoer bewaren ✓";
+   save.addEventListener("click",function(){if(typeof window.persist==="function")window.persist();save.textContent="Bewaard ✓";if(typeof window.toast==="function")window.toast("Gewicht en herhalingen bewaard")});
+   card.querySelector(".gn-exercise-actions").appendChild(save);
+  }
+ },0);
+},false);
+</script>
