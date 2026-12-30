@@ -893,6 +893,14 @@ if(typeof previousRender==="function"){
   if(mode==="training")state.programMode="saved";
   try{previousRender.apply(this,arguments)}
   finally{if(mode==="training")state.programMode=mode}
+  if(mode==="training"){
+   document.body.classList.add("training-active");
+   var nav=document.querySelector(".gn-main-nav");if(nav)nav.style.display="none";
+   var sticky=document.getElementById("stickyProgramBar");if(sticky)sticky.style.display="none";
+   var finish=document.getElementById("complete");if(finish){finish.style.display="flex";finish.textContent="Training afronden"}
+   var actions=document.getElementById("programActions");
+   if(actions){actions.innerHTML='<span class="muted">Training actief · registreer je uitgevoerde sets</span><button type="button" class="btn" data-leave-training>Training verlaten</button>';actions.querySelector("[data-leave-training]").onclick=function(){if(state.activeSession&&state.activeSession.runningSince){state.activeSession.elapsedSeconds=(state.activeSession.elapsedSeconds||0)+Math.max(0,Math.floor((Date.now()-Date.parse(state.activeSession.runningSince))/1000));state.activeSession.runningSince=null}state.programMode="saved";persist();window.renderPlan()}}
+  }
   rebuildSafe();
  };
 }
