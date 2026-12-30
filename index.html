@@ -240,6 +240,7 @@ page.querySelector("[data-alt-back]").onclick=function(){page.style.animation="g
 page.querySelector("[data-alt-confirm]").onclick=function(){page.remove();confirmChoice()};
 }
 
+      summary.onclick=function(ev){ev.preventDefault();ev.stopPropagation();openBuilderSwapPage(id,ex,candidates,chooseAlternative)};
       head.querySelector("input").onchange=function(){card.classList.toggle("disabled",!this.checked);state.selectedExerciseIds=Array.from(document.querySelectorAll("#exercises .exercise")).filter(function(el){var cb=el.querySelector(".exercise-enabled");return cb&&cb.checked}).map(function(el){return el.dataset.exercise});persist();updateStickyProgramBar()};
     });
     document.querySelectorAll("#exercises .exercise").forEach(function(card){card.style.display="block";card.classList.remove("exercise-open")});
