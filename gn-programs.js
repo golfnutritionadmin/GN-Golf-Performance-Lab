@@ -1,7 +1,7 @@
 
 
 (function(){
-  state.exerciseLogs=state.exerciseLogs||[];
+  state.exerciseLogs=Array.isArray(state.exerciseLogs)?state.exerciseLogs.filter(function(log){return !!log&&typeof log==="object"&&!Array.isArray(log)}):[];
   state.profile=state.profile||{};
   ["profileSex","profileAge","profileWeight","profileHeight"].forEach(function(id){var el=document.getElementById(id);if(el&&state.profile[id])el.value=state.profile[id]});if(state.profile&&state.profile.profileAge)document.getElementById("editProfile").classList.remove("hidden");
   function suggestRoutineName(ids){var list=(ids||[]).map(function(id){return EXERCISES[id]}).filter(Boolean);var tags=list.reduce(function(all,ex){(ex.tags||[]).forEach(function(tag){all[tag]=(all[tag]||0)+1});return all},{});var names=list.map(function(ex){return ex.name.toLowerCase()}).join(" ");var score=function(keys){return keys.reduce(function(n,k){return n+(tags[k]||0)},0)};var choices=[{name:"Core & rompstabiliteit",score:score(["core","stability","anti-rotation","trunk"])},{name:"Rotatiekracht",score:score(["rotation","rotational","power"])},{name:"Swingspeed & explosiviteit",score:score(["speed","power","explosive"])+( /throw|medicine|jump/.test(names)?2:0)},{name:"Benen & kracht",score:score(["legs","lower-body","strength","squat","hinge"])},{name:"Cardio & uithoudingsvermogen",score:score(["cardio","endurance","aerobic"])},{name:"Balans & stabiliteit",score:score(["balance","stability"])}];choices.sort(function(a,b){return b.score-a.score});var best=choices[0];if(!best||best.score===0){return list.length>=4?"Full body · Golfkracht":"Golf fitness"}return best.name};
@@ -84,7 +84,7 @@
       card.dataset.exercise=id;card.dataset.trackingReady="1";
       var dose=card.querySelector(".dose"),setsText=dose?dose.textContent:"2 sets",count=parseInt(setsText,10)||2;
       var ex=EXERCISES[id],videoIds={goblet:"pEGfGwp6IEA",hinge:"mVSgE9S0G4w",deadbug:"r7thg-rW5W8",pallof:"WhCH2CwVo4I",bird:"uWLFT9MJQ18",sideplank:"o4LGPtKjbhU",step:"f72-_I4ZOI0",lunge:"AUEGDvCrQJA",hipbridge:"szgXdRA2R6Y",row:"aVH_cG4UISc",pushup:"E--Ls5QtFqI",farmer:"OM23fjJB3-0",split:"_bpFbVCJ5ZY"},starterWeights={goblet:"6–10 kg totaal",hinge:"4–6 kg per hand",hipbridge:"3–5 kg dumbbell op de heupen",row:"4–8 kg dumbbell",farmer:"3–5 kg per hand",pushup:"lichaamsgewicht; begin eventueel met handen verhoogd",step:"lichaamsgewicht, eerst zonder extra gewicht",split:"lichaamsgewicht; voeg pas later dumbbells toe",throw:"lichte medicine ball; techniek en snelheid eerst",chest:"lichte medicine ball; techniek eerst",bandrot:"lichte weerstandsband",openbook:"lichaamsgewicht",hip90:"lichaamsgewicht",balance:"lichaamsgewicht, vlak bij steunpunt",deadbug:"lichaamsgewicht",pallof:"lichte band of laag kabelgewicht",sideplank:"lichaamsgewicht; verkort zo nodig de hefboom",bird:"lichaamsgewicht",walk:"geen extra gewicht",squatjump:"lichaamsgewicht; alleen als springen comfortabel en passend is",calf:"lichaamsgewicht als start",lunge:"lichaamsgewicht als start",woodchop:"licht kabelgewicht of lichte band",march:"lichaamsgewicht",mobankle:"lichaamsgewicht",wallslide:"lichaamsgewicht",bandwalk:"lichte miniband",bike:"geen extra gewicht",deadlift:"begin met lege/licht belaste trap bar onder begeleiding",rotationhold:"lichte weerstandsband"},range=(ex.reps.match(/(\d+)\s*[-–]\s*(\d+)/)||[]),targetMin=range.length?Number(range[1]):(parseInt((ex.reps.match(/\d+/)||["8"])[0],10)||8),targetMax=range.length?Number(range[2]):targetMin;
-      var logs=state.exerciseLogs.filter(function(l){return l.id===id}),last=logs[logs.length-1];
+      var logs=state.exerciseLogs.filter(function(l){return l.id===id&&Array.isArray(l.sets)}),last=logs[logs.length-1];
       var weights=last?last.sets.map(function(z){return Number(z.weight)}).filter(function(v){return Number.isFinite(v)&&v>0}):[],avgWeight=weights.length?weights.reduce(function(a,b){return a+b},0)/weights.length:0;
       var allAtTop=last&&last.sets.length>0&&last.sets.every(function(z){return z.reps>=targetMax});
       var suggestedWeight=null,progressionText="";
@@ -313,8 +313,8 @@ page.querySelector("[data-alt-confirm]").onclick=function(){page.remove();confir
     renderWorkoutHistory();
     if(!state.exerciseLogs.length)return;
     var section=document.createElement("section");section.innerHTML="<h3 style='margin-top:22px'>Progressie per oefening</h3>";
-    Array.from(new Set(state.exerciseLogs.map(function(l){return l.id}))).forEach(function(id){
-      var logs=state.exerciseLogs.filter(function(l){return l.id===id}),last=logs[logs.length-1],prev=logs.length>1?logs[logs.length-2]:null;
+    Array.from(new Set(state.exerciseLogs.filter(function(l){return l&&l.id&&Array.isArray(l.sets)}).map(function(l){return l.id}))).forEach(function(id){
+      var logs=state.exerciseLogs.filter(function(l){return l&&l.id===id&&Array.isArray(l.sets)}),last=logs[logs.length-1],prev=logs.length>1?logs[logs.length-2]:null;
       var line=document.createElement("div");line.className="log";
       line.innerHTML="<b>"+last.name+"</b><br><span class='muted'>Laatste: "+last.sets.map(function(z){return (z.weight?z.weight+" kg × ":"")+z.reps+" reps"}).join(" · ")+"</span>"+(prev?"<br><span class='muted'>Vorige: "+prev.sets.map(function(z){return (z.weight?z.weight+" kg × ":"")+z.reps+" reps"}).join(" · ")+"</span>":"");
       section.appendChild(line);
