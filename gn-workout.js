@@ -151,22 +151,23 @@ function toggleEntry(card){
  captureDrafts();
 }
 function handleClick(event){
- var entry=event.target.closest(rootSelector+" [data-gn-open-entry]");
+ var target=event.target;if(!target||typeof target.closest!=="function")return;
+ var entry=target.closest(rootSelector+" [data-gn-open-entry]");
  if(entry){event.preventDefault();event.stopPropagation();toggleEntry(entry.closest(".exercise"));return}
- var save=event.target.closest(rootSelector+" [data-gn-save-entry]");
+ var save=target.closest(rootSelector+" [data-gn-save-entry]");
  if(save){event.preventDefault();event.stopPropagation();var ok=captureDrafts();save.textContent=ok?"Bewaard ✓":"Opnieuw proberen";if(ok&&typeof window.toast==="function")window.toast("Trainingsinvoer opgeslagen.");return}
- var detail=event.target.closest(rootSelector+" [data-gn-details]");
+ var detail=target.closest(rootSelector+" [data-gn-details]");
  if(detail){event.preventDefault();event.stopPropagation();var card=detail.closest(".exercise"),summary=card&&card.querySelector(".exercise-summary");if(summary)summary.click();return}
- if(event.target.closest("#complete"))captureDrafts();
+ if(target.closest("#complete"))captureDrafts();
 }
 function handleInput(event){
- if(!event.target.matches(rootSelector+" .set-entry input"))return;
+ var target=event.target;if(!target||typeof target.matches!=="function"||!target.matches(rootSelector+" .set-entry input"))return;
  /* Entering weight, reps or duration must not silently mark a set complete.
     Completion is an explicit user action via the set checkbox. */
- var ok=captureDrafts(),card=event.target.closest(".exercise"),save=card&&card.querySelector("[data-gn-save-entry]");
+ var ok=captureDrafts(),card=target.closest(".exercise"),save=card&&card.querySelector("[data-gn-save-entry]");
  if(save)save.textContent=ok?"Automatisch bewaard ✓":"Opslaan mislukt";
 }
-function handleChange(event){if(event.target.matches(rootSelector+" .set-entry input"))captureDrafts()}
+function handleChange(event){var target=event.target;if(target&&typeof target.matches==="function"&&target.matches(rootSelector+" .set-entry input"))captureDrafts()}
 document.addEventListener("click",handleClick,true);
 document.addEventListener("input",handleInput);
 document.addEventListener("change",handleChange);
