@@ -167,7 +167,7 @@ function handleInput(event){
  var ok=captureDrafts(),card=target.closest(".exercise"),save=card&&card.querySelector("[data-gn-save-entry]");
  if(save)save.textContent=ok?"Automatisch bewaard ✓":"Opslaan mislukt";
 }
-function handleChange(event){var target=event.target;if(target&&typeof target.matches==="function"&&target.matches(rootSelector+" .set-entry input"))captureDrafts()}
+function handleChange(event){var target=event.target;if(target&&typeof target.matches==="function"&&target.matches(rootSelector+" .set-entry input, "+rootSelector+" .set-entry select"))captureDrafts()}
 document.addEventListener("click",handleClick,true);
 document.addEventListener("input",handleInput);
 document.addEventListener("change",handleChange);
