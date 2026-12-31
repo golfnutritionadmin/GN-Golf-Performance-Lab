@@ -17,22 +17,31 @@ document.querySelectorAll("[data-goal]").forEach(function(b){b.onclick=function(
 function renderPlan(){if(!Object.prototype.hasOwnProperty.call(DB,current)){current=Object.prototype.hasOwnProperty.call(DB,"speed")?"speed":Object.keys(DB)[0];state.goal=current;}var d=DB[current];if(!d)throw new Error("Geen geldig golfdoel beschikbaar.");var eq=document.getElementById("equipment").value,level=document.getElementById("level").value,freq=+document.getElementById("frequency").value,pain=document.getElementById("painCheck").value==="yes",restriction=document.getElementById("restrictionCheck").value==="yes",experience=document.getElementById("trainingHistory").value;var items=d.exerciseIds.map(function(id){return EXERCISES[id]}).filter(function(x){return x&&(state.programMode==="select"||x.equipment.indexOf(eq)>=0)});if(pain||restriction)items=items.filter(function(x){return !x.highImpact&&!x.explosive});if(level==="beginner"||experience==="new")items=items.filter(function(x){return x.level!=="advanced"});if((state.programMode==="saved"||state.programMode==="training")&&state.customProgram&&state.customProgram.ids){items=items.filter(function(x){return state.customProgram.ids.indexOf(Object.keys(EXERCISES).find(function(id){return EXERCISES[id]===x}))>=0})}var selectionNote="";if(!items.length){selectionNote=" Er zijn geen oefeningen beschikbaar voor deze combinatie van doel en apparatuur. Kies andere apparatuur of een ander doel.";}var intro=freq+" trainingsmomenten per week · "+level+" niveau · "+items.length+" passende oefeningen";if(pain||restriction)intro+=" · aangepaste selectie";intro+=selectionNote;document.getElementById("programTitle").textContent=d.title;document.getElementById("programIntro").textContent=intro;document.getElementById("reason").textContent=d.reason;document.getElementById("exercises").innerHTML=items.length?items.map(function(x,index){var sets=level==="beginner"||experience==="new"?x.beginnerSets:x.sets;return '<div class="exercise"><div class="emoji">'+x.icon+'</div><div class="exercise-main-info" style="min-width:0"><h3>'+x.name+'</h3><p>'+x.focus+' · '+x.equipmentLabel+'</p><p>'+x.instructions+'</p><p><b>Waarom:</b> '+x.why+'</p></div><div class="dose">'+sets+'<br>'+x.reps+'<br><span>Rust '+x.rest+'</span></div></div>'}).join(""):'<p class="muted">Geen passende oefeningen gevonden. Pas je apparatuurkeuze of trainingsniveau aan.</p>';document.getElementById("week").innerHTML=Array.from({length:freq},function(_,i){return '<div class="log"><b>Training '+(i+1)+'</b><br><span class="muted">'+["Kracht & controle","Power & rotatie","Stabiliteit & conditie","Mobiliteit & herstel"][i]+'</span></div>'}).join("");if(pain||restriction)document.getElementById("reason").textContent+=" De selectie is conservatiever gemaakt. Laat de juiste trainingsbelasting beoordelen door een professional; stop bij pijn.";document.getElementById("program").classList.remove("hidden");renderProgress()}
 /* Always bind a basic generator here as a fallback. The extended program module may enhance it later. */
 window.GNGenerateProgram=function(){
- var button=document.getElementById("generate"),previous={mode:state.programMode,custom:state.customProgram,selected:(state.selectedExerciseIds||[]).slice()};
+ var button=document.getElementById("generate"),previous={mode:state.programMode,goal:state.goal,custom:state.customProgram,selected:(state.selectedExerciseIds||[]).slice(),goalSelections:JSON.parse(JSON.stringify(state.goalSelections||{}))};
+ if(button&&button.disabled)return false;
  if(button)button.disabled=true;
  try{
+  if(!Object.prototype.hasOwnProperty.call(DB,current))throw new Error("Kies eerst een geldig golfdoel.");
+  var equipment=document.getElementById("equipment").value,level=document.getElementById("level").value;
+  if(!["full","home","bands"].includes(equipment))throw new Error("Kies een geldige apparatuurinstelling.");
+  if(!["beginner","intermediate","advanced"].includes(level))throw new Error("Kies een geldig trainingsniveau.");
   state.programMode="select";state.customProgram=null;state.selectedExerciseIds=[];
   renderPlan();
+  if(!document.querySelector("#exercises .exercise"))throw new Error("Er zijn geen passende oefeningen gevonden. Controleer doel, niveau en apparatuur.");
   if(typeof window.GNDecorateProgram==="function")window.GNDecorateProgram();
-  if(!persist())toast("Het programma staat op het scherm, maar opslaan is niet gelukt. Exporteer je gegevens zodra dat weer lukt.");
+  if(!persist())throw new Error("Opslaan op dit apparaat is niet gelukt. Je eerdere programma is behouden.");
   var program=document.getElementById("program");if(program)program.scrollIntoView({behavior:"smooth",block:"start"});
+  return true;
  }catch(error){
-  state.programMode=previous.mode;state.customProgram=previous.custom;state.selectedExerciseIds=previous.selected;
-  console.error("GN fallback program generation failed",error);
-  toast("Programma genereren liep vast: "+(error&&error.message?error.message:"onbekende fout"));
+  state.programMode=previous.mode;state.goal=previous.goal;current=previous.goal||current;state.customProgram=previous.custom;state.selectedExerciseIds=previous.selected;state.goalSelections=previous.goalSelections;
+  console.error("GN program generation failed",error);
+  try{renderPlan()}catch(recoveryError){console.error("GN program recovery failed",recoveryError)}
+  toast("Programma genereren niet gelukt: "+(error&&error.message?error.message:"onbekende fout"));
+  return false;
  }finally{if(button)button.disabled=false}
 };
 var generateButton=document.getElementById("generate");
-if(generateButton)generateButton.onclick=function(){window.GNGenerateProgram()};
+if(generateButton)generateButton.addEventListener("click",function(event){event.preventDefault();event.stopPropagation();window.GNGenerateProgram()});
 /* Program generation and workout completion are enhanced by gn-programs.js. */
 function renderProgress(){document.getElementById("sessions").textContent=state.sessions;var m=state.metrics[0]||{};document.getElementById("ch").textContent=m.ch||"—";document.getElementById("carry").textContent=m.carry||"—";document.getElementById("doneCount").textContent=state.sessions+" trainingen afgerond";document.getElementById("history").innerHTML=state.history.length?state.history.map(function(h){return '<div class="log"><b>'+h.goal+'</b> · '+h.date+'</div>'}).join(""):'<p class="muted">Nog geen trainingen geregistreerd.</p>'}
 document.getElementById("saveMetric").onclick=function(){var ch=+document.getElementById("mch").value,ball=+document.getElementById("mball").value,carry=+document.getElementById("mcarry").value;if(!ch&&!ball&&!carry){toast("Vul minimaal één meting in");return}if([ch,ball,carry].some(function(v){return !Number.isFinite(v)||v<0})){toast("Gebruik geldige, niet-negatieve waarden");return}var previous=state.metrics.slice();state.metrics.unshift({date:new Date().toLocaleDateString("nl-NL"),ch:ch||"",ball:ball||"",carry:carry||""});if(!persist()){state.metrics=previous;toast("Meting niet opgeslagen. Je vorige gegevens zijn behouden.");return}renderProgress();toast("Meting opgeslagen")};
