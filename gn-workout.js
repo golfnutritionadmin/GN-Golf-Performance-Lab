@@ -161,8 +161,8 @@ function handleClick(event){
 }
 function handleInput(event){
  if(!event.target.matches(rootSelector+" .set-entry input"))return;
- var row=event.target.closest(".set-entry"),done=row&&row.querySelector(".set-done");
- if(done&&event.target!==done)done.checked=true;
+ /* Entering weight, reps or duration must not silently mark a set complete.
+    Completion is an explicit user action via the set checkbox. */
  var ok=captureDrafts(),card=event.target.closest(".exercise"),save=card&&card.querySelector("[data-gn-save-entry]");
  if(save)save.textContent=ok?"Automatisch bewaard ✓":"Opslaan mislukt";
 }
