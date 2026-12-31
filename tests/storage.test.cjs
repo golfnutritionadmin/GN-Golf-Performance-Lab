@@ -71,3 +71,19 @@ test("backup parser rejects malformed collection types", () => {
   backup.exerciseLogs = {};
   assert.throws(() => storage.parseBackup(JSON.stringify(backup)), /Ongeldige gegevens/);
 });
+test("normalize repairs malformed active workout drafts", () => {
+  const { storage } = loadStorage();
+  const value = storage.normalize({
+    activeSession: {
+      draft: { goblet: [{ weight: "10", reps: "8" }, null], row: "broken" },
+      elapsedSeconds: "not-a-number",
+      startedAt: 123,
+      runningSince: 456
+    }
+  });
+  assert.equal(value.activeSession.elapsedSeconds, 0);
+  assert.equal(value.activeSession.startedAt, "");
+  assert.equal(value.activeSession.runningSince, null);
+  assert.equal(value.activeSession.draft.goblet.length, 1);
+  assert.equal(value.activeSession.draft.row, undefined);
+});
