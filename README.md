@@ -178,3 +178,11 @@ Open https://gn-golf-performance-lab.onrender.com op iPhone/iPad in Safari. Kies
 
 ## Grenzen
 Geen accounts, cloudsync, backend, automatische golfdata-import of Garmin R10/TrackMan-koppeling. De oefenbibliotheek en selectieregels zijn een ontwikkelbasis, geen gevalideerd medisch of individueel trainingsprotocol. Laat inhoud, belasting en progressie vóór commercieel gebruik beoordelen door een gekwalificeerde golf-fitnessdeskundige. De app stelt geen diagnose.
+
+## Golfprestaties vóór en na training
+
+- De voortgangspagina vergelijkt het gemiddelde van clubhead speed, ball speed en carry in de 30 dagen vóór de eerste afgeronde training met de 30 dagen na de laatste afgeronde training.
+- Per variabele zijn minimaal drie gedateerde metingen per periode nodig voordat een resultaat wordt getoond.
+- Alleen herkende datums en de genormaliseerde velden `ch`, `ball` en `carry` worden meegenomen. Onbekende eenheden worden niet omgerekend of geraden.
+- De vergelijking is beschrijvend en bewijst geen causaal trainingseffect. Voor een eerlijke vergelijking moeten club, meetopstelling en omstandigheden zoveel mogelijk gelijk blijven.
+- Dit is een eerste analysefundering; latere versies kunnen trainingsblokken, clubfilters, spreiding en statistische betrouwbaarheid toevoegen.
