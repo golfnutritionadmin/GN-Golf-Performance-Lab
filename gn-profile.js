@@ -1,0 +1,1 @@
+(function(){var b=document.getElementById("editProfile");if(!b)return;b.onclick=function(){document.getElementById("personal-profile").classList.remove("hidden");document.getElementById("profilePanel").classList.remove("hidden");document.getElementById("personal-profile").scrollIntoView({behavior:"smooth"})}})();

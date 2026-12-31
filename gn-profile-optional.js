@@ -1,0 +1,1 @@
+(function(){var b=document.getElementById("openOptionalProfile");if(!b)return;b.addEventListener("click",function(){document.getElementById("personal-profile").classList.remove("hidden");document.getElementById("profilePanel").classList.remove("hidden");document.getElementById("personal-profile").scrollIntoView({behavior:"smooth",block:"start"})})})();

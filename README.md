@@ -21,6 +21,13 @@
 - Import valideert eerst het volledige back-upbestand voordat de actieve appstatus wordt vervangen.
 - Service-worker-cache verhoogd naar 87 en opslagmodule toegevoegd aan de precache.
 
+## v0.79 — gescheiden applicatiemodules
+- Alle JavaScript is uit `index.html` gehaald en staat in featuregerichte bestanden.
+- `gn-core.js` en `gn-storage.js` verzorgen de kern en opslag; `gn-programs.js`, `gn-assessments.js`, `gn-golf-import.js`, `gn-exercise-library-ui.js`, `gn-profile.js`, `gn-profile-optional.js`, `gn-dashboard.js` en `gn-planner.js` zijn gescheiden modules.
+- `gn-workout.js` is de enige eigenaar van workout-layout, setinvoer, draft-opslag en sessieherstel.
+- De uitvoeringsvolgorde blijft synchroon en expliciet in `index.html`.
+- Service-worker-cache verhoogd naar 88 en alle modules staan in de precache.
+
 Zelfstandige mobiele webapp/PWA, gehost als aparte Render Static Site.
 
 ## Testen
