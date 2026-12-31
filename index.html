@@ -606,11 +606,6 @@ page.querySelector("[data-alt-confirm]").onclick=function(){page.remove();confir
     if(invalid){toast("Controleer je sets: vul de gebruikte waarden en inspanning volledig in.");return}
     if(!entries.length){toast("Vink minimaal één uitgevoerde set aan met ✓. Alleen aangevinkte sets worden opgeslagen.");return}
     var active=state.activeSession||{},running=active.runningSince?Math.max(0,Math.floor((Date.now()-Date.parse(active.runningSince))/1000)):0,elapsed=Math.max(0,(active.elapsedSeconds||0)+running);
-    entries.forEach(function(entry){state.exerciseLogs.push(entry);saved++});
-    state.sessions=(state.sessions||0)+1;
-    var session={id:"session-"+Date.now(),routineId:state.activeSession&&state.activeSession.routineId||state.activeRoutineId||"",routineName:state.activeSession&&state.activeSession.routineName||DB[current].title,goal:DB[current].title,date:date,startedAt:state.activeSession&&state.activeSession.startedAt||date,completedAt:date,durationSeconds:elapsed,exercises:entries};
-    state.workoutHistory=Array.isArray(state.workoutHistory)?state.workoutHistory:[];state.workoutHistory.unshift(session);
-    state.history.unshift({date:new Date(date).toLocaleDateString("nl-NL"),goal:session.routineName,exercises:saved,durationSeconds:elapsed});
     var before={sessions:state.sessions,history:state.history.slice(),exerciseLogs:state.exerciseLogs.slice(),workoutHistory:state.workoutHistory.slice(),activeSession:state.activeSession,programMode:state.programMode};
     entries.forEach(function(entry){state.exerciseLogs.push(entry)});
     state.sessions=(state.sessions||0)+1;
