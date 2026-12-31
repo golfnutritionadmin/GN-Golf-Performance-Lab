@@ -1,4 +1,4 @@
-const CACHE="gn-golf-lab-105";
+const CACHE="gn-golf-lab-106";
 const FILES=["/","/manifest.webmanifest","/icon.svg","/exercise-library.js","/gn-workout.js","/gn-storage.js","/gn-platform.js","/gn-planner.js","/gn-dashboard.js","/gn-profile-optional.js","/gn-profile.js","/gn-exercise-library-ui.js","/gn-golf-import.js","/gn-assessments.js","/gn-programs.js","/gn-core.js","/gn-analysis.js","/gn-manual-metrics.js"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
