@@ -1,0 +1,25 @@
+name: Validate static app
+on:
+  push:
+    branches:
+      - fix/training-set-entry-overlay
+  pull_request:
+    branches:
+      - fix/training-set-entry-overlay
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          set -e
+          for file in *.js; do
+            node --check "$file"
+          done
+      - name: Verify local script references
+        run: |
+          node -e "const fs=require('fs');const html=fs.readFileSync('index.html','utf8');const refs=[...html.matchAll(/<script[^>]+src=[\"'](\/[^\"']+\.js)[\"']/g)].map(x=>x[1].slice(1));const missing=refs.filter(x=>!fs.existsSync(x));if(missing.length){console.error('Missing scripts:',missing.join(', '));process.exit(1)}console.log('All',refs.length,'local script references exist.');"
