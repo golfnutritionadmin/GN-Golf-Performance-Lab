@@ -1,3 +1,27 @@
+# GN Golf Performance Lab — Medusa account foundation
+
+## Account- en backendarchitectuur
+
+De webapp wordt voorbereid op integratie met de bestaande Golf Nutrition-webshop op Medusa. De huidige testversie blijft local-first en vereist geen Medusa-server of accountconfiguratie.
+
+- Medusa: klantaccounts, authenticatie en webshop-/commercegegevens.
+- GN Performance API: server-side autorisatie op basis van de geverifieerde Medusa-klant, trainingsgegevens, golfmetingen, programma's, analyses en synchronisatie.
+- GN Golf Performance Lab: gebruikersinterface en trainingsfunctionaliteit.
+
+### Veiligheidsgrenzen
+- De browser mag nooit zelf een Medusa customer ID als bewijs van identiteit aanleveren.
+- De GN-backend valideert de Medusa-sessie/token server-side en bepaalt daaruit de customer ID.
+- Trainingsrecords worden server-side aan die geverifieerde customer ID gekoppeld; elke API-query wordt op die eigenaar afgeschermd.
+- Webshop-authenticatie en GN Performance-data blijven logisch gescheiden.
+- Medusa secrets en admin credentials komen nooit in de frontend.
+
+### Huidige implementatiestatus
+- gn-platform.js introduceert een expliciete platformgrens en een contract voor toekomstige Medusa-identiteit en GN API-routes.
+- gn-storage.js migreert bestaande lokale gegevens transparant naar schema v3 en behoudt opslagkey gnGolfLab02.
+- Lokale data blijft expliciet gast-/apparaatdata. Een browser-backup of lokaal veld kan geen accountidentiteit creëren.
+- Toekomstige contractroutes: /gn/v1/me en /gn/v1/*.
+- Nog niet aangesloten: Medusa login/session exchange, GN backend, centrale database, multi-device sync, accountgebonden cloudback-ups en abonnementsrechten. Hiervoor zijn Medusa deployment-/authconfiguratie en een beveiligde backend nodig.
+
 # GN Golf Performance Lab — testversie 0.76
 
 
