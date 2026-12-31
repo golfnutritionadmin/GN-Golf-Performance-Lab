@@ -378,6 +378,7 @@ document.getElementById("importFile").onchange=async function(e){try{var file=e.
 if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});renderProgress();
 </script>
 \n<script>
+
 (function(){
   state.exerciseLogs=state.exerciseLogs||[];
   state.profile=state.profile||{};
@@ -470,8 +471,6 @@ if("serviceWorker"in navigator)window.addEventListener("load",function(){navigat
       card.appendChild(log);
       var draftRows=state.activeSession&&state.activeSession.draft&&state.activeSession.draft[id]||[];
       Array.from(log.querySelectorAll(".set-entry")).forEach(function(row,index){var draft=draftRows[index];if(!draft)return;[[".set-weight","weight"],[".set-resistance","resistance"],[".set-reps","reps"],[".set-duration","duration"],[".effort-rating","effort"],[".set-done","done"]].forEach(function(pair){var el=row.querySelector(pair[0]);if(el&&draft[pair[1]]!==undefined){if(el.type==="checkbox")el.checked=!!draft[pair[1]];else el.value=draft[pair[1]]}})});
-      function saveSetDraft(){if(state.programMode!=="training"||!state.activeSession)return;state.activeSession.draft=state.activeSession.draft||{};state.activeSession.draft[id]=Array.from(log.querySelectorAll(".set-entry")).map(function(row){function value(sel){var el=row.querySelector(sel);return el?(el.type==="checkbox"?el.checked:el.value):""}return {weight:value(".set-weight"),resistance:value(".set-resistance"),reps:value(".set-reps"),duration:value(".set-duration"),effort:value(".effort-rating"),done:value(".set-done")}});persist()}
-      log.addEventListener("input",saveSetDraft);log.addEventListener("change",saveSetDraft);
       var videoIds={goblet:"pEGfGwp6IEA",hinge:"mVSgE9S0G4w",deadbug:"r7thg-rW5W8",pallof:"WhCH2CwVo4I",bird:"uWLFT9MJQ18",sideplank:"o4LGPtKjbhU",step:"f72-_I4ZOI0",lunge:"AUEGDvCrQJA",hipbridge:"szgXdRA2R6Y",row:"aVH_cG4UISc",pushup:"E--Ls5QtFqI",farmer:"OM23fjJB3-0",split:"_bpFbVCJ5ZY"};var videoId=videoIds[id];if(videoId){var videoWrap=document.createElement("div");videoWrap.className="exercise-video";videoWrap.innerHTML='<div class="video-label">Voorbeeld uitvoering</div><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/'+videoId+'" title="Demonstratie '+ex.name+'" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';card.appendChild(videoWrap)}else{var video=document.createElement("div");video.className="demo-pending";video.innerHTML="<b>Demonstratie</b><span>Voor deze oefening is nog geen video gekoppeld. De uitvoeringsinstructie staat hierboven.</span>";card.appendChild(video)}
       var summary=document.createElement("button");summary.type="button";summary.className="exercise-summary";summary.setAttribute("aria-expanded","false");var slotMeta=goalTemplates[current]&&goalTemplates[current].find(function(item){return item.options.indexOf(id)>=0});var role=document.createElement("div");role.className="exercise-role-label";role.textContent=slotMeta?slotMeta.role:"Aanvullende oefening";card.insertBefore(role,card.firstChild);var thumbMarkup=videoIds[id]?'<img src="https://img.youtube.com/vi/'+videoIds[id]+'/mqdefault.jpg" alt="" loading="lazy">':ex.icon;summary.innerHTML='<span class="exercise-thumb" aria-hidden="true">'+thumbMarkup+'</span><span class="exercise-summary-name">'+ex.name+'</span><span class="exercise-summary-chevron">›</span>';if(head.parentNode===card)card.insertBefore(summary,head.nextSibling);else card.insertBefore(summary,card.firstChild);if(log.parentNode===card)card.insertBefore(log,summary.nextSibling);var swapShortcut=document.createElement("button");swapShortcut.type="button";swapShortcut.className="gn-row-swap-button";swapShortcut.textContent="Swap exercise";swapShortcut.setAttribute("aria-label","Swap exercise: "+ex.name);swapShortcut.onclick=function(ev){ev.preventDefault();ev.stopPropagation();openExerciseDetailPage(id,ex,candidates,chooseAlternative)};card.appendChild(swapShortcut);
       var slotIndex=goalTemplates[current]?goalTemplates[current].findIndex(function(item){return item.options.indexOf(id)>=0}):-1;var slot=slotIndex>=0?goalTemplates[current][slotIndex]:null;var candidates=slot?slot.options.filter(function(key){var candidate=EXERCISES[key],selectedEquipment=document.getElementById("equipment").value,selectedLevel=document.getElementById("level").value,restricted=document.getElementById("painCheck").value==="yes"||document.getElementById("restrictionCheck").value==="yes";return key!==id&&candidate&&candidate.equipment.indexOf(selectedEquipment)>=0&&!(selectedLevel==="beginner"&&candidate.level==="advanced")&&!(restricted&&(candidate.highImpact||candidate.explosive))}):Object.keys(EXERCISES).filter(function(other){if(other===id)return false;var candidate=EXERCISES[other];if(!candidate.equipment.some(function(eq){return ex.equipment.indexOf(eq)>=0}))return false;return (candidate.tags||[]).some(function(tag){return (ex.tags||[]).indexOf(tag)>=0})});function chooseAlternative(next){if(!next)return;if(state.programMode==="training"){toast("Vervang oefeningen vóór je de training start.");return}if(state.programMode==="select"){state.goalSelections[current]=state.goalSelections[current]||DB[current].exerciseIds.slice();var poolIndex=state.goalSelections[current].indexOf(id);if(poolIndex>=0)state.goalSelections[current][poolIndex]=next;DB[current].exerciseIds=state.goalSelections[current].slice();state.selectedExerciseIds=(state.selectedExerciseIds||[]).map(function(key){return key===id?next:key});persist();renderPlan();toast("Alternatieve oefening gekozen binnen dezelfde trainingsrol.");return}if(!state.customProgram){state.customProgram={id:"routine-custom-"+Date.now(),name:"Mijn aangepast programma",goal:current,ids:[],level:document.getElementById("level").value,equipment:document.getElementById("equipment").value,frequency:document.getElementById("frequency").value,blockWeeks:document.getElementById("blockWeeks").value||"4"}}var ids=state.customProgram.ids||[];var pos=ids.indexOf(id);if(pos<0){ids.push(next)}else{ids[pos]=next}state.customProgram.ids=Array.from(new Set(ids));state.customProgram.replacements=state.customProgram.replacements||{};state.customProgram.replacements[id]=next;state.routines=Array.isArray(state.routines)?state.routines:[];var savedIndex=state.routines.findIndex(function(r){return r.id===state.customProgram.id});if(savedIndex>=0)state.routines[savedIndex]=state.customProgram;else state.routines.push(state.customProgram);state.activeRoutineId=state.customProgram.id;state.programMode="saved";persist();renderPlan();toast("Oefening vervangen en aangepast programma opgeslagen.")}function openExerciseDetailPage(sourceId,sourceExercise,candidates,chooseAlternative){
@@ -649,6 +648,7 @@ page.querySelector("[data-alt-confirm]").onclick=function(){page.remove();confir
   if(state.exerciseLogs.length)persist();renderRoutineLibrary();
   if(state.customProgram&&(state.programMode==="saved"||state.programMode==="training")){current=state.customProgram.goal||state.goal||current;var lv=document.getElementById("level"),eq=document.getElementById("equipment"),fq=document.getElementById("frequency");if(lv)lv.value=state.customProgram.level||lv.value;if(eq)eq.value=state.customProgram.equipment||eq.value;if(fq)fq.value=state.customProgram.frequency||fq.value;renderPlan()}else if(state.programMode==="select"){current=state.goal||current;renderPlan()}
 })();
+
 </script><script>
 (function(){
  state.assessments=Array.isArray(state.assessments)?state.assessments:[];
@@ -740,6 +740,7 @@ page.querySelector("[data-alt-confirm]").onclick=function(){page.remove();confir
  renderKicOverview();
 })();
 </script><script>
+
 (function(){
 "use strict";
 var dayNames=["Zondag","Maandag","Dinsdag","Woensdag","Donderdag","Vrijdag","Zaterdag"];
@@ -781,27 +782,11 @@ function renderPlanner(){
  host.querySelectorAll("[data-routine-open]").forEach(function(b){b.onclick=function(){var r=routines.find(function(x){return x.id===b.dataset.routineOpen});if(r)openProgramDetail(r)}});
 }
 window.addEventListener("gn:data-imported",renderPlanner);
-var oldRender=window.renderPlan;
-if(typeof oldRender==="function"){window.renderPlan=function(){oldRender();syncWorkoutPlayer()}}
-function syncWorkoutPlayer(){
- var host=document.getElementById("exercises");if(!host)return;
- var existing=document.getElementById("gnWorkoutPlayer");if(state.programMode!=="training"){if(window.gnRestInterval)clearInterval(window.gnRestInterval);if(existing)existing.remove();host.querySelectorAll(".exercise").forEach(function(c){c.style.display="";});return}
- var cards=Array.from(host.querySelectorAll(".exercise"));if(!cards.length)return;
- var active=state.activeSession||{};var index=Math.max(0,Math.min(Number(active.currentExerciseIndex)||0,cards.length-1));active.currentExerciseIndex=index;state.activeSession=active;
- cards.forEach(function(card,i){card.style.display=i===index?"flex":"none"});
- if(!existing){existing=document.createElement("section");existing.id="gnWorkoutPlayer";existing.className="gn-workout-player";host.parentNode.insertBefore(existing,host)}
- var current=cards[index],title=current.querySelector(".exercise-summary-name")||current.querySelector("h3"),name=title?title.textContent:"Oefening "+(index+1);
- existing.innerHTML='<div class="gn-workout-player-top"><b>Training in uitvoering</b><small>Oefening '+(index+1)+' van '+cards.length+'</small></div><div class="gn-workout-progress"><span style="width:'+Math.round((index+1)/cards.length*100)+'%"></span></div><b style="font-size:13px">'+esc(name)+'</b><div class="gn-workout-controls"><button type="button" data-prev '+(index===0?"disabled":"")+'>Vorige</button><button type="button" class="primary" data-next>'+(index===cards.length-1?"Laatste oefening":"Volgende")+'</button></div><div class="gn-rest-panel"><span><b>Rusttimer</b><small id="gnRestClock">60 sec</small></span><button type="button" data-rest>Start 60 sec rust</button></div>';
- existing.querySelector("[data-prev]").onclick=function(){active.currentExerciseIndex=Math.max(0,index-1);persist();syncWorkoutPlayer();host.querySelectorAll(".exercise")[active.currentExerciseIndex].scrollIntoView({block:"center",behavior:"smooth"})};
- existing.querySelector("[data-next]").onclick=function(){if(index===cards.length-1){var finish=document.getElementById("complete");if(finish)finish.scrollIntoView({block:"center",behavior:"smooth"});return}active.currentExerciseIndex=Math.min(cards.length-1,index+1);persist();syncWorkoutPlayer();host.querySelectorAll(".exercise")[active.currentExerciseIndex].scrollIntoView({block:"center",behavior:"smooth"})};
- existing.querySelector("[data-rest]").onclick=function(){var b=this,remaining=60;b.disabled=true;b.textContent="Rust loopt…";var clock=existing.querySelector("#gnRestClock");if(window.gnRestInterval)clearInterval(window.gnRestInterval);if(clock)clock.textContent=remaining+" sec";window.gnRestInterval=setInterval(function(){remaining--;if(clock)clock.textContent=remaining+" sec";if(remaining<=0){clearInterval(window.gnRestInterval);b.disabled=false;b.textContent="Start opnieuw";if(clock)clock.textContent="Klaar"}},1000)};
- persist();
-}
+
 document.addEventListener("click",function(e){var b=e.target.closest("#complete");if(!b)return;setTimeout(function(){var p=document.getElementById("gnWorkoutPlayer");if(p)p.remove();},0)});
-var originalSticky=window.updateStickyProgramBar;
-if(typeof originalSticky==="function"){window.updateStickyProgramBar=function(){originalSticky();if(state.programMode==="training")syncWorkoutPlayer()}}
 renderPlanner();addDetailButtons();
 })();
+
 </script>
 <style id="gn-mobile-navigation-and-set-entry-fix">
 /* iPhone Safari: keep all five navigation destinations above the browser toolbar. */
@@ -825,40 +810,7 @@ body.training-active #program .set-entry:focus-within{border-color:#c8ed75;box-s
 #gnWorkoutPlayer .gn-workout-controls button,#gnWorkoutPlayer .gn-rest-panel button{min-height:44px;touch-action:manipulation}
 @media(max-width:390px){body.training-active #program .set-head,body.training-active #program .set-entry{grid-template-columns:23px minmax(0,1fr) minmax(0,1fr) 25px!important;gap:5px}body.training-active #program .set-entry input:not([type=checkbox]){padding:8px 4px!important}}
 </style>
-<script id="gn-mobile-entry-reliability">
-(function(){
-"use strict";
-function flushDrafts(){
- if(!window.state||!state.activeSession||state.programMode!=="training")return;
- state.activeSession.draft=state.activeSession.draft||{};
- document.querySelectorAll("#exercises .exercise[data-exercise]").forEach(function(card){
-  var id=card.dataset.exercise,log=card.querySelector(".setlog");if(!log)return;
-  state.activeSession.draft[id]=Array.from(log.querySelectorAll(".set-entry")).map(function(row){
-   function val(sel){var el=row.querySelector(sel);return el?(el.type==="checkbox"?el.checked:el.value):""}
-   return {weight:val(".set-weight"),resistance:val(".set-resistance"),reps:val(".set-reps"),duration:val(".set-duration"),effort:val(".effort-rating"),done:val(".set-done")};
-  });
- });
- if(typeof persist==="function")persist();
-}
-document.addEventListener("input",function(e){if(e.target.matches("#exercises .set-entry input"))flushDrafts()});
-document.addEventListener("change",function(e){if(e.target.matches("#exercises .set-entry input"))flushDrafts()});
-document.addEventListener("focusout",function(e){if(e.target.matches("#exercises .set-entry input"))flushDrafts()});
-window.addEventListener("pagehide",flushDrafts);
-document.addEventListener("visibilitychange",function(){if(document.hidden)flushDrafts()});
-/* Give the user a clear save checkpoint before navigating to another exercise. */
-var oldSync=window.syncWorkoutPlayer;
-function addSaveCheckpoint(){
- var player=document.getElementById("gnWorkoutPlayer");if(!player||player.querySelector("[data-save-draft]"))return;
- var b=document.createElement("button");b.type="button";b.dataset.saveDraft="1";b.textContent="Invoer bewaren";b.style.cssText="width:100%;min-height:42px;margin-top:10px;border:1px solid #536a59;border-radius:10px;background:#29392e;color:#c8ed75;font-weight:800";
- b.addEventListener("click",function(){flushDrafts();b.textContent="Bewaard ✓";setTimeout(function(){if(b.isConnected)b.textContent="Invoer bewaren"},1600)});
- player.appendChild(b);
-}
-var observer=new MutationObserver(addSaveCheckpoint);
-observer.observe(document.body,{childList:true,subtree:true});
-document.addEventListener("click",function(e){if(e.target.closest("#complete"))flushDrafts()});
-setTimeout(addSaveCheckpoint,0);
-})();
-</script>
+
 
 <style id="gn-navigation-fixed-072">
 /* Stable bottom navigation: all five destinations remain visible on phones and tablets. */
@@ -879,69 +831,7 @@ body.training-active .gn-main-nav{display:grid!important}
 body.training-active .wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
 @media(min-width:701px){.kic-bottom-nav.gn-main-nav{max-width:760px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;border:1px solid #35443a!important;border-bottom:0!important;border-radius:16px 16px 0 0!important}}
 </style>
-<script id="gn-start-and-video-fix-072">
-(function(){
-"use strict";
-var previousRender=window.renderPlan;
-function rebuildSafe(){
- if(typeof window.rebuildGNWorkoutStructure==="function")window.rebuildGNWorkoutStructure();
-}
-if(typeof previousRender==="function"){
- window.renderPlan=function(){
-  var mode=window.state&&state.programMode;
-  /* The legacy guided-player wrapper hides all but one card and repeatedly persists.
-     Render the full workout structure in saved mode, then restore training mode. */
-  if(mode==="training")state.programMode="saved";
-  try{previousRender.apply(this,arguments)}
-  finally{if(mode==="training")state.programMode=mode}
-  if(mode==="training"){
-   document.body.classList.add("training-active");
-   
-   var sticky=document.getElementById("stickyProgramBar");if(sticky)sticky.style.display="none";
-   var finish=document.getElementById("complete");if(finish){finish.style.display="flex";finish.textContent="Training afronden"}
-   var actions=document.getElementById("programActions");
-   if(actions){actions.innerHTML='<span class="muted">Training actief · registreer je uitgevoerde sets</span><button type="button" class="btn" data-leave-training>Training verlaten</button>';actions.querySelector("[data-leave-training]").onclick=function(){if(state.activeSession&&state.activeSession.runningSince){state.activeSession.elapsedSeconds=(state.activeSession.elapsedSeconds||0)+Math.max(0,Math.floor((Date.now()-Date.parse(state.activeSession.runningSince))/1000));state.activeSession.runningSince=null}state.programMode="saved";persist();window.renderPlan()}}
-  }
-  rebuildSafe();
- };
-}
-/* Replace the old start handler before it runs; this avoids the legacy one-card player
-   colliding with the new grouped workout DOM. */
-document.addEventListener("click",function(e){
- var button=e.target.closest("#stickyProgramBar button");
- if(!button||button.disabled)return;
- var label=(button.textContent||"").trim().toLowerCase();
- if(label!=="start programma")return;
- e.preventDefault();e.stopImmediatePropagation();
- if(!window.state)return;
- /* Every explicit start is a genuinely new workout. Never resume stale draft/session data. */
- state.activeSession={routineId:state.customProgram&&state.customProgram.id||"",routineName:state.customProgram&&state.customProgram.name||"Mijn programma",goal:state.goal||"",startedAt:new Date().toISOString(),elapsedSeconds:0,runningSince:new Date().toISOString(),draft:{}};
- state.programMode="training";
- if(typeof window.persist==="function")persist();
- try{window.renderPlan();var program=document.getElementById("program");if(program)program.scrollIntoView({block:"start",behavior:"smooth"});if(typeof window.toast==="function")toast("Training gestart. Je volledige trainingsschema staat klaar.")}
- catch(err){console.error("GN start training",err);state.programMode="saved";if(typeof window.persist==="function")persist();if(typeof window.toast==="function")toast("Starten lukte niet. Je programma is niet gewijzigd.")}
-},true);
-/* Add visible demo videos to warm-up and cool-down sections. These use exercise-demo
-   videos already present in the GN exercise library, not invented external URLs. */
-function addSectionVideo(group,heading,description,id,videoId){
- if(!group||group.querySelector(".gn-section-video"))return;
- var wrap=document.createElement("div");wrap.className="gn-section-video";
- wrap.innerHTML='<div class="gn-section-video-title">'+heading+'</div><div class="gn-section-video-frame"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/'+videoId+'?playsinline=1&rel=0" title="'+heading+'" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p>'+description+'</p>';
- group.querySelector(".gn-group-body").appendChild(wrap);
-}
-function addWarmCoolVideos(){
- var structure=document.getElementById("gnWorkoutStructure");if(!structure)return;
- var groups=Array.from(structure.querySelectorAll(".gn-workout-group"));
- var warm=groups.find(function(g){return (g.querySelector("summary")||{}).textContent.trim().indexOf("Warming-up")===0});
- var cool=groups.find(function(g){return (g.querySelector("summary")||{}).textContent.trim().indexOf("Cool down")===0});
- addSectionVideo(warm,"Warming-up · bewegingsvoorbereiding","Volg de demonstratie rustig en beweeg binnen een comfortabele bewegingsuitslag. Doe dit vóór je eerste trainingsronde.","bird","uWLFT9MJQ18");
- addSectionVideo(cool,"Cool down · rustig afronden","Sluit af met rustige romp- en heupbewegingen. Houd het comfortabel; forceer geen eindstanden.","openbook","r7thg-rW5W8");
-}
-var videoObserver=new MutationObserver(addWarmCoolVideos);
-videoObserver.observe(document.body,{childList:true,subtree:true});
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addWarmCoolVideos);else addWarmCoolVideos();
-})();
-</script>
+
 
 <style id="gn-training-focus-fix-070">
 /* During a workout, remove persistent chrome that covered the exercise controls. */
@@ -975,49 +865,7 @@ button,a,input,select,textarea{touch-action:manipulation}
  body.training-active #program .panel{padding:12px!important}
 }
 </style>
-<script id="gn-training-focus-fix-070-js">
-(function(){
-"use strict";
-function placeSaveControl(){
- var player=document.getElementById("gnWorkoutPlayer");
- if(!player)return;
- var save=player.querySelector("[data-save-draft]");
- if(save){
-  var controls=player.querySelector(".gn-workout-controls");
-  if(controls&&save.previousElementSibling!==controls)controls.after(save);
-  save.textContent="Bewaar invoer";
-  save.setAttribute("aria-label","Bewaar ingevoerd gewicht en herhalingen");
- }
-}
-var mo=new MutationObserver(placeSaveControl);
-mo.observe(document.body,{childList:true,subtree:true});
-document.addEventListener("input",function(e){
- if(!document.body.classList.contains("training-active")||!e.target.matches("#program .set-entry input"))return;
- var save=document.querySelector("#gnWorkoutPlayer [data-save-draft]");
- if(save){save.textContent="Automatisch bewaard ✓";save.style.background="#263c2c";save.style.color="#c8ed75"}
-});
-document.addEventListener("change",function(e){
- if(!document.body.classList.contains("training-active")||!e.target.matches("#program .set-entry input"))return;
- var save=document.querySelector("#gnWorkoutPlayer [data-save-draft]");
- if(save){save.textContent="Automatisch bewaard ✓";save.style.background="#263c2c";save.style.color="#c8ed75"}
-});
-document.addEventListener("click",function(e){
- var save=e.target.closest("#gnWorkoutPlayer [data-save-draft]");
- if(!save)return;
- if(typeof window.persist==="function")window.persist();
- save.textContent="Invoer opgeslagen ✓";
- save.style.background="#263c2c";save.style.color="#c8ed75";
-});
-/* iOS Safari can otherwise pinch-zoom despite the viewport setting. */
-["gesturestart","gesturechange","gestureend"].forEach(function(type){
- document.addEventListener(type,function(e){if(document.body.classList.contains("training-active"))e.preventDefault()},{passive:false});
-});
-document.addEventListener("touchmove",function(e){
- if(document.body.classList.contains("training-active")&&e.touches&&e.touches.length>1)e.preventDefault();
-},{passive:false});
-placeSaveControl();
-})();
-</script>
+
 
 
 <style id="gn-program-structure-071">
@@ -1085,75 +933,7 @@ body.training-active #gnWorkoutPlayer{display:none!important}
 body.training-active #program .panel{min-width:0}
 body.training-active #program .layout{display:block}
 </style>
-<script id="gn-program-structure-071-js">
-(function(){
-"use strict";
-var baseRender=window.renderPlan;
-function escGN(value){return String(value==null?"":value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function detailFor(card){
- var id=card.dataset.exercise,ex=window.EXERCISES&&window.EXERCISES[id];if(!ex)return;
- var title=card.querySelector(".exercise-summary-name"),video=card.querySelector(".exercise-video iframe"),why=card.querySelector(".golf-relevance"),main=card.querySelector(".exercise-main-info"),logs=(window.state.exerciseLogs||[]).filter(function(x){return x.id===id}).slice(-8).reverse();
- var history=logs.length?logs.map(function(log){return "<p>"+escGN(new Date(log.date).toLocaleDateString("nl-NL"))+" · "+log.sets.map(function(set){return (set.reps||"—")+" herhalingen · "+(set.weight===""?"lichaamsgewicht":set.weight+" kg")}).join(" / ")+"</p>"}).join(""):"<p>Nog geen trainingsregistraties voor deze oefening.</p>";
- var page=document.createElement("section");page.className="gn-exercise-detail";
- page.innerHTML='<header><button type="button" data-close aria-label="Terug">‹</button><b>Oefening</b><span></span></header><main>'+(video?'<div class="gn-detail-media"><iframe src="'+escGN(video.src)+'" title="Demonstratie '+escGN(ex.name)+'" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>':'<div class="gn-detail-media" style="display:grid;place-items:center;font-size:64px">'+escGN(ex.icon)+'</div>')+'<h1>'+escGN(ex.name)+'</h1><section class="gn-detail-block"><h3>Zo voer je de oefening uit</h3><p>'+escGN(ex.instructions)+'</p></section><section class="gn-detail-block"><h3>Wat doet dit voor golf?</h3><p>'+escGN((why&&why.textContent)||ex.golfBenefit||ex.why||"Ondersteunt je fysieke basis voor golf.")+'</p></section><section class="gn-detail-block"><h3>Jouw trainingshistorie</h3><div class="gn-history">'+history+'</div></section><section class="gn-detail-block"><h3>Materiaal</h3><p>'+escGN(ex.equipmentLabel)+'</p></section></main>';
- document.body.appendChild(page);page.querySelector("[data-close]").onclick=function(){page.remove()};
-}
-function addHero(host){
- var existing=document.getElementById("gnProgramHero");if(existing)existing.remove();
- var cards=Array.from(host.querySelectorAll(".exercise[data-exercise]")),first=cards[0],img=first&&first.querySelector(".exercise-thumb img"),routine=window.state.customProgram||{},title=routine.name||document.getElementById("programTitle").textContent;
- var hero=document.createElement("section");hero.id="gnProgramHero";
- hero.innerHTML=(img?'<img class="gn-hero-photo" src="'+escGN(img.src)+'" alt="">':'<div class="gn-hero-photo" style="display:grid;place-items:center;font-size:58px">🏌️</div>')+'<div class="gn-hero-copy"><div style="font-size:10px;letter-spacing:.14em;color:#c8ed75;font-weight:850">GN TRAININGSPROGRAMMA</div><h2>'+escGN(title)+'</h2><div class="gn-hero-meta"><span>'+escGN(routine.level||document.getElementById("level").value||"Gemiddeld")+' niveau</span><span>'+escGN(routine.blockWeeks||document.getElementById("blockWeeks").value||"6")+' weken</span><span>'+escGN(routine.frequency||document.getElementById("frequency").value||"3")+'× per week</span><span>'+escGN(routine.equipment==="full"?"Sportschool":routine.equipment==="home"?"Thuis met gewichten":"Elastieken / lichaamsgewicht")+'</span></div></div>';
- host.parentNode.insertBefore(hero,host);
-}
-function makeGroup(name,meta,note,open){
- var d=document.createElement("details");d.className="gn-workout-group";d.open=!!open;
- var sum=document.createElement("summary");sum.innerHTML=escGN(name)+'<span class="gn-group-meta">'+escGN(meta)+'</span>';d.appendChild(sum);
- var body=document.createElement("div");body.className="gn-group-body";if(note){var p=document.createElement("p");p.className="gn-group-note";p.textContent=note;body.appendChild(p)}d.appendChild(body);return {node:d,body:body};
-}
-function rebuild(){
- var host=document.getElementById("exercises");if(!host||!window.state)return;
- if(state.programMode!=="saved"&&state.programMode!=="training"){var oldHero=document.getElementById("gnProgramHero");if(oldHero)oldHero.remove();return}
- var cards=Array.from(host.querySelectorAll(".exercise[data-exercise]"));if(!cards.length)return;
- var old=host.querySelector("#gnWorkoutStructure");if(old)old.remove();
- addHero(host);
- var structure=document.createElement("div");structure.id="gnWorkoutStructure";
- var heading=document.createElement("div");heading.className="gn-structure-heading";heading.textContent="Workout details";structure.appendChild(heading);
- var warm=makeGroup("Warming-up","5 min","Begin rustig. Verhoog je lichaamstemperatuur en bereid heupen, romp en schouders voor op de oefeningen.",false);structure.appendChild(warm.node);
- var roundCount=Math.ceil(cards.length/2);
- cards.forEach(function(card,index){
-  var round=Math.floor(index/2),group;
-  if(!structure.querySelector('[data-round="'+round+'"]')){
-   group=makeGroup("Round "+(round+1),(Math.min(2,cards.length-index))+" oefeningen · "+(parseInt((card.querySelector(".dose")||{}).textContent,10)||3)+" sets", "Voer de oefeningen gecontroleerd uit. Neem de voorgeschreven rust tussen de sets en houd de techniek constant.",round===0);
-   group.node.dataset.round=String(round);structure.appendChild(group.node);
-  }else group={body:structure.querySelector('[data-round="'+round+'"] .gn-group-body')};
-  card.style.display="flex";card.classList.remove("exercise-open","gn-entry-open");
-  var summary=card.querySelector(".exercise-summary");
-  if(summary){
-   var fresh=summary.cloneNode(true);summary.replaceWith(fresh);
-   fresh.setAttribute("aria-expanded","false");
-   fresh.onclick=function(e){e.preventDefault();e.stopPropagation();detailFor(card)};
-  }
-  var oldActions=card.querySelector(".gn-exercise-actions");if(oldActions)oldActions.remove();
-  var actions=document.createElement("div");actions.className="gn-exercise-actions";
-  var detail=document.createElement("button");detail.type="button";detail.textContent="Details";detail.onclick=function(){detailFor(card)};
-  var entry=document.createElement("button");entry.type="button";entry.dataset.gnOpenEntry="1";entry.className="primary";entry.textContent="Sets invoeren";
-  actions.appendChild(detail);actions.appendChild(entry);card.appendChild(actions);
-  var log=card.querySelector(".setlog");if(log){log.classList.remove("hidden");log.style.display="none"}
-  group.body.appendChild(card);
- });
- var cool=makeGroup("Cool down","3–5 min","Sluit af met rustig bewegen en ontspannen mobiliteit. Noteer eventuele bijzonderheden over herstel of ongemak.",false);structure.appendChild(cool.node);
- host.appendChild(structure);
- var finish=document.getElementById("complete");if(finish){finish.classList.add("gn-workout-finish");finish.textContent="Training afronden";finish.style.display=state.programMode==="training"?"flex":"none";if(finish.parentNode!==host)host.appendChild(finish);else host.appendChild(finish)}
- var actionsBar=document.getElementById("programActions");if(actionsBar&&actionsBar.parentNode!==host)host.appendChild(actionsBar);
-}
-if(typeof baseRender==="function"){
- window.renderPlan=function(){baseRender.apply(this,arguments);rebuild()};
-}
-document.addEventListener("input",function(e){if(e.target.matches("#gnWorkoutStructure .set-entry input")){var b=e.target.closest(".exercise")&&e.target.closest(".exercise").querySelector(".gn-exercise-actions .primary");if(b)b.textContent="Invoer wordt bewaard ✓"}});
-document.addEventListener("change",function(e){if(e.target.matches("#gnWorkoutStructure .set-entry input")){var b=e.target.closest(".exercise")&&e.target.closest(".exercise").querySelector(".gn-exercise-actions .primary");if(b)b.textContent="Invoer bewaard ✓"}});
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",rebuild);else rebuild();
-})();
-</script>
+
 
 <style id="gn-exercise-detail-global-071">
 .gn-exercise-detail{position:fixed;inset:0;z-index:100001;overflow-y:auto;background:#101312;color:#f5f7f4;padding:calc(env(safe-area-inset-top) + 56px) 15px calc(env(safe-area-inset-bottom) + 28px);font-family:system-ui,-apple-system,sans-serif}
@@ -1237,66 +1017,12 @@ body.training-active #complete{
  box-shadow:0 8px 26px rgba(0,0,0,.42)!important;
 }
 </style>
-<script id="gn-training-entry-repair-074-js">
-(function(){
-"use strict";
-function saveDrafts(){
- if(!window.state||!state.activeSession||state.programMode!=="training")return;
- state.activeSession.draft=state.activeSession.draft||{};
- document.querySelectorAll("#gnWorkoutStructure .exercise[data-exercise]").forEach(function(card){
-  var id=card.dataset.exercise,log=card.querySelector(".setlog");if(!log)return;
-  state.activeSession.draft[id]=Array.from(log.querySelectorAll(".set-entry")).map(function(row){
-   function value(sel){var el=row.querySelector(sel);return el?(el.type==="checkbox"?el.checked:el.value):""}
-   return {weight:value(".set-weight"),resistance:value(".set-resistance"),reps:value(".set-reps"),duration:value(".set-duration"),effort:value(".effort-rating"),done:value(".set-done")};
-  });
- });
- if(typeof window.persist==="function")window.persist();
-}
-document.addEventListener("click",function(e){
- var open=e.target.closest("#gnWorkoutStructure .gn-exercise-actions button.primary");
- if(open){
-  var card=open.closest(".exercise");
-  if(card&&card.classList.contains("gn-entry-open")&&!card.querySelector(".gn-save-entry-now")){
-   var save=document.createElement("button");save.type="button";save.className="gn-save-entry-now";save.textContent="Invoer bewaren ✓";
-   save.addEventListener("click",function(){saveDrafts();save.textContent="Bewaard ✓";if(typeof window.toast==="function")window.toast("Gewicht en herhalingen bewaard")});
-   card.querySelector(".gn-exercise-actions").appendChild(save);
-  }
- }
- var saveButton=e.target.closest("#gnWorkoutStructure .gn-save-entry-now");
- if(saveButton){e.preventDefault();e.stopPropagation();saveDrafts()}
-},true);
-document.addEventListener("input",function(e){
- if(!e.target.matches("#gnWorkoutStructure .set-entry input:not([type=checkbox])"))return;
- var row=e.target.closest(".set-entry"),check=row&&row.querySelector(".set-done");
- if(check)check.checked=true;
- saveDrafts();
-});
-document.addEventListener("change",function(e){
- if(e.target.matches("#gnWorkoutStructure .set-entry input"))saveDrafts();
-});
-window.addEventListener("pagehide",saveDrafts);
-document.addEventListener("click",function(e){if(e.target.closest("#complete"))saveDrafts()},true);
-})();
-</script>
+
 <style id="gn-save-entry-visibility-074b">
 #gnWorkoutStructure .exercise:not(.gn-entry-open) .gn-save-entry-now{display:none!important}
 #gnWorkoutStructure .exercise.gn-entry-open .gn-save-entry-now{display:inline-flex!important}
 </style>
-<script id="gn-save-entry-after-toggle-074b">
-document.addEventListener("click",function(e){
- var open=e.target.closest("#gnWorkoutStructure .gn-exercise-actions button.primary");
- if(!open)return;
- var card=open.closest(".exercise");
- if(!card)return;
- setTimeout(function(){
-  if(card.classList.contains("gn-entry-open")&&!card.querySelector(".gn-save-entry-now")){
-   var save=document.createElement("button");save.type="button";save.className="gn-save-entry-now";save.textContent="Invoer bewaren ✓";
-   save.addEventListener("click",function(){if(typeof window.persist==="function")window.persist();save.textContent="Bewaard ✓";if(typeof window.toast==="function")window.toast("Gewicht en herhalingen bewaard")});
-   card.querySelector(".gn-exercise-actions").appendChild(save);
-  }
- },0);
-},false);
-</script>
+
 <style id="gn-training-controls-rebuild-075">
 #gnWorkoutStructure .exercise .gn-exercise-actions{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:3!important;flex:1 1 100%!important;width:100%!important;order:5!important;gap:8px!important;margin-top:8px!important}
 #gnWorkoutStructure .exercise .gn-exercise-actions button{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;min-height:44px!important}
@@ -1306,70 +1032,7 @@ document.addEventListener("click",function(e){
 #gnWorkoutStructure .exercise.gn-entry-open .setlog input{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:relative!important;z-index:4!important}
 #gnWorkoutStructure .exercise .setlog input:not([type=checkbox]){min-height:48px!important;font-size:16px!important;touch-action:manipulation!important}
 </style>
-<script id="gn-training-controls-rebuild-075-js">
-(function(){
-"use strict";
-function ensureControls(){
- var root=document.getElementById("gnWorkoutStructure");
- if(!root)return;
- root.querySelectorAll(".exercise[data-exercise]").forEach(function(card){
-  var log=card.querySelector(".setlog");
-  if(!log)return;
-  var actions=card.querySelector(".gn-exercise-actions");
-  if(!actions){
-   actions=document.createElement("div");actions.className="gn-exercise-actions";
-   card.appendChild(actions);
-  }
-  var entry=actions.querySelector("[data-gn-open-entry]");
-  if(!entry){
-   entry=document.createElement("button");entry.type="button";entry.dataset.gnOpenEntry="1";entry.className="primary";entry.textContent="Sets invoeren";
-   actions.appendChild(entry);
-  }
-  if(!actions.querySelector("[data-gn-details]")){
-   var detail=document.createElement("button");detail.type="button";detail.dataset.gnDetails="1";detail.textContent="Details";
-   detail.addEventListener("click",function(){var summary=card.querySelector(".exercise-summary");if(summary)summary.click()});
-   actions.appendChild(detail);
-  }
-  log.classList.remove("hidden");
-  if(!card.classList.contains("gn-entry-open"))log.style.setProperty("display","none","important");
- });
-}
-function save(){
- if(!window.state||!state.activeSession||state.programMode!=="training")return;
- state.activeSession.draft=state.activeSession.draft||{};
- document.querySelectorAll("#gnWorkoutStructure .exercise[data-exercise]").forEach(function(card){
-  var log=card.querySelector(".setlog");if(!log)return;
-  state.activeSession.draft[card.dataset.exercise]=Array.from(log.querySelectorAll(".set-entry")).map(function(row){
-   function v(sel){var el=row.querySelector(sel);return el?(el.type==="checkbox"?el.checked:el.value):""}
-   return {weight:v(".set-weight"),reps:v(".set-reps"),resistance:v(".set-resistance"),duration:v(".set-duration"),effort:v(".effort-rating"),done:v(".set-done")};
-  });
- });
- if(typeof window.persist==="function")window.persist();
-}
-document.addEventListener("click",function(e){
- var entry=e.target.closest("#gnWorkoutStructure [data-gn-open-entry]");
- if(entry){
-  e.preventDefault();e.stopPropagation();
-  var card=entry.closest(".exercise"),log=card&&card.querySelector(".setlog");
-  if(!card||!log)return;
-  var opened=card.classList.toggle("gn-entry-open");
-  if(opened){log.style.removeProperty("display");log.style.setProperty("display","grid","important");entry.textContent="Invoer sluiten";var first=log.querySelector("input:not([type=checkbox])");if(first)first.focus({preventScroll:true})}
-  else{log.style.setProperty("display","none","important");entry.textContent="Sets invoeren"}
-  save();return;
- }
- if(e.target.closest("#complete"))save();
-},true);
-document.addEventListener("input",function(e){
- if(!e.target.matches("#gnWorkoutStructure .set-entry input"))return;
- var row=e.target.closest(".set-entry"),done=row&&row.querySelector(".set-done");
- if(done)done.checked=true;
- save();
-});
-document.addEventListener("change",function(e){if(e.target.matches("#gnWorkoutStructure .set-entry input"))save()});
-var mo=new MutationObserver(ensureControls);
-mo.observe(document.body,{childList:true,subtree:true});
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ensureControls);else ensureControls();
-})();
-</script>
 
+
+<script src="/gn-workout.js"></script>
 </body></html>

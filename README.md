@@ -7,6 +7,13 @@
 - Opslag naar localStorage meldt nu expliciet wanneer het apparaat opslaan weigert.
 - Service-worker-cache verhoogd zodat iPhone/iPad de bijgewerkte appbestanden opnieuw ophaalt.
 
+## v0.77 — architectuur trainingsketen
+- Overlappende inline trainingspatches samengebracht in één externe `gn-workout.js`-module.
+- Oude guided-player render-wrappers verwijderd; `renderPlan` wordt één keer uitgebreid voor de workout-layout.
+- Eén controller beheert setinvoer, draft-opslag, expliciet bewaren en herstel na herladen.
+- Warm-up/cool-down en oefeningdetails blijven via de workoutmodule beschikbaar.
+- Service-worker-cache verhoogd naar 86 en de nieuwe module staat in de precache.
+
 Zelfstandige mobiele webapp/PWA, gehost als aparte Render Static Site.
 
 ## Testen
