@@ -1143,7 +1143,7 @@ function rebuild(){
  });
  var cool=makeGroup("Cool down","3–5 min","Sluit af met rustig bewegen en ontspannen mobiliteit. Noteer eventuele bijzonderheden over herstel of ongemak.",false);structure.appendChild(cool.node);
  host.appendChild(structure);
- var finish=document.getElementById("complete");if(finish){finish.classList.add("gn-workout-finish");finish.textContent="Mark activity as complete";finish.style.display=state.programMode==="training"?"flex":"none";if(finish.parentNode!==host)host.appendChild(finish);else host.appendChild(finish)}
+ var finish=document.getElementById("complete");if(finish){finish.classList.add("gn-workout-finish");finish.textContent="Training afronden";finish.style.display=state.programMode==="training"?"flex":"none";if(finish.parentNode!==host)host.appendChild(finish);else host.appendChild(finish)}
  var actionsBar=document.getElementById("programActions");if(actionsBar&&actionsBar.parentNode!==host)host.appendChild(actionsBar);
 }
 if(typeof baseRender==="function"){
