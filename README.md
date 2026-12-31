@@ -187,3 +187,12 @@ Geen accounts, cloudsync, backend, automatische golfdata-import of Garmin R10/Tr
 - Alleen herkende datums en de genormaliseerde velden `ch`, `ball` en `carry` worden meegenomen. Onbekende eenheden worden niet omgerekend of geraden.
 - De vergelijking is beschrijvend en bewijst geen causaal trainingseffect. Voor een eerlijke vergelijking moeten club, meetopstelling en omstandigheden zoveel mogelijk gelijk blijven.
 - Dit is een eerste analysefundering; latere versies kunnen trainingsblokken, clubfilters, spreiding en statistische betrouwbaarheid toevoegen.
+
+## Garmin R10- en TrackMan-CSV-import — betrouwbaarheid
+
+- CSV-inlezer ondersteunt UTF-8-BOM, komma-, puntkomma- en tabgescheiden bestanden, aanhalingstekens en kolomkoppen die niet op de eerste regel beginnen.
+- Getallen met Nederlandse decimale komma en internationale decimale punt worden gelezen.
+- Datums worden genormaliseerd; rijen zonder herkenbare datum blijven bewaard maar tellen niet mee in tijdsvergelijkingen.
+- Snelheid en afstand worden alleen omgerekend als de eenheid expliciet in de kolomkop staat. Onbekende eenheden blijven als ruwe waarde bewaard en worden niet gegokt.
+- Identieke regels uit dezelfde bron worden bij herhaalde import overgeslagen. Bij een opslagfout worden de bestaande metingen hersteld.
+- Compatibiliteit met alle Garmin Golf- en TrackMan-exportvarianten is nog niet bewezen; daarvoor zijn echte voorbeeldbestanden uit de gebruikte accounts nodig.
