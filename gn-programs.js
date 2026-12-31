@@ -48,7 +48,33 @@
   function safe(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function decorate(){
     document.querySelectorAll("#exercises .exercise").forEach(function(card,cardIndex){
-      if(card.dataset.trackingReady)return;
+      if(card.dataset.trackingReady){
+        if(state.programMode==="select"&&!card.querySelector(".exercise-enabled")){
+          var existingId=card.dataset.exercise;
+          var existingHead=document.createElement("label");
+          existingHead.className="exercise-select";
+          existingHead.innerHTML='<input class="exercise-enabled" type="checkbox" aria-label="Oefening selecteren">';
+          card.insertBefore(existingHead,card.firstChild);
+          var existingInput=existingHead.querySelector("input");
+          existingInput.checked=(state.selectedExerciseIds||[]).indexOf(existingId)>=0;
+          existingInput.onchange=function(){
+            var previous=(state.selectedExerciseIds||[]).slice();
+            card.classList.toggle("disabled",!this.checked);
+            state.selectedExerciseIds=Array.from(document.querySelectorAll("#exercises .exercise")).filter(function(el){
+              var cb=el.querySelector(".exercise-enabled");return cb&&cb.checked;
+            }).map(function(el){return el.dataset.exercise;});
+            if(!persist()){
+              state.selectedExerciseIds=previous;
+              this.checked=previous.indexOf(existingId)>=0;
+              card.classList.toggle("disabled",!this.checked);
+              updateStickyProgramBar();
+              return;
+            }
+            updateStickyProgramBar();
+          };
+        }
+        return;
+      }
       var title=card.querySelector("h3");if(!title)return;
       var id=Object.keys(EXERCISES).find(function(k){return EXERCISES[k].name===title.textContent});
       if(!id)return;
