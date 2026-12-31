@@ -196,3 +196,13 @@ Geen accounts, cloudsync, backend, automatische golfdata-import of Garmin R10/Tr
 - Snelheid en afstand worden alleen omgerekend als de eenheid expliciet in de kolomkop staat. Onbekende eenheden blijven als ruwe waarde bewaard en worden niet gegokt.
 - Identieke regels uit dezelfde bron worden bij herhaalde import overgeslagen. Bij een opslagfout worden de bestaande metingen hersteld.
 - Compatibiliteit met alle Garmin Golf- en TrackMan-exportvarianten is nog niet bewezen; daarvoor zijn echte voorbeeldbestanden uit de gebruikte accounts nodig.
+
+
+## Handmatige golfmetingen en trainingscontext
+- Handmatige golfmetingen zijn een volwaardige invoermethode; Garmin- of TrackMan-bestanden zijn niet nodig.
+- Per meetmoment kunnen datum, club, clubhead speed, ball speed, carry, backspin, launch angle, club path en face angle worden vastgelegd.
+- Handmatige meetmomenten kunnen worden teruggezien, bewerkt en verwijderd. Bestaande meetgegevens blijven onderdeel van de lokale opslag en JSON-back-up.
+- Het geselecteerde trainingsdoel toont de relevante golfnulmeting in het gegenereerde programma: swingspeed → clubhead speed, afstand → carry, rotatie → club path en swingconsistentie → face angle.
+- Voor doelen zonder directe launch-monitorvariabele wordt geen kunstmatige meetwaarde afgeleid. De gekozen trainingsdoelstelling blijft leidend; golfdata is een uitgangspunt voor vergelijking, geen bewijs van causaliteit.
+- Nieuwe module: `gn-manual-metrics.js`; service-worker-cache: `gn-golf-lab-101`.
+- GitHub Actions controleert bij push en pull request de JavaScript-syntaxis en of alle lokale scriptverwijzingen bestaan. Dit is een codecontrole, geen vervanging van praktijktests op iPhone/iPad.
