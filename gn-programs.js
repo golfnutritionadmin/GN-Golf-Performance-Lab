@@ -109,12 +109,12 @@
       if(timed||timedHold){
         log.classList.add(timed?"setlog-timed":"setlog-hold");
         var timeHead=document.createElement("div");timeHead.className="set-head";timeHead.innerHTML="<span>SET</span><span>"+(timed?"DUUR (MIN)":"HOUDTIJD (SEC)")+"</span><span>✓</span>";log.appendChild(timeHead);
-        for(var i=0;i<count;i++){var timedRow=document.createElement("div");timedRow.className="set-entry";timedRow.innerHTML='<b>'+(i+1)+'</b><input class="set-duration" type="number" min="1" step="1" placeholder="'+(timed?"Minuten":"Seconden")+'" aria-label="Duur set '+(i+1)+'"><label class="set-complete-label"><input type="checkbox" class="set-done" aria-label="Set '+(i+1)+' afgerond"></label>';log.appendChild(timedRow)}
+        for(var i=0;i<count;i++){var timedRow=document.createElement("div");timedRow.className="set-entry";timedRow.innerHTML='<b>'+(i+1)+'</b><input class="set-duration" type="number" min="1" step="1" placeholder="'+(timed?"Minuten":"Seconden")+'" aria-label="Duur set '+(i+1)+'"><label class="effort-field">Inspanning<select class="effort-rating" aria-label="Inspanning set '+(i+1)+'"><option value="easy">Licht</option><option value="moderate" selected>Goed</option><option value="hard">Zwaar</option></select></label><label class="set-complete-label"><input type="checkbox" class="set-done" aria-label="Set '+(i+1)+' afgerond"></label>';log.appendChild(timedRow)}
       }else{
         var setHead=document.createElement("div");setHead.className="set-head";setHead.innerHTML="<span>SET</span><span>REPS</span><span>WEIGHT (KG)</span><span>✓</span>";log.appendChild(setHead);
         for(var i=0;i<count;i++){
           var cell=document.createElement("div");cell.className="set-entry";
-          cell.innerHTML='<b>'+(i+1)+'</b><input class="set-reps" type="number" min="1" step="1" value="'+targetMin+'" aria-label="Herhalingen set '+(i+1)+'"><input class="set-weight" type="number" min="0" step="0.5" placeholder="kg / BW" aria-label="Gewicht set '+(i+1)+'"><label class="set-complete-label"><input type="checkbox" class="set-done" aria-label="Set '+(i+1)+' afgerond"></label>';
+          cell.innerHTML='<b>'+(i+1)+'</b><input class="set-reps" type="number" min="1" step="1" value="'+targetMin+'" aria-label="Herhalingen set '+(i+1)+'"><input class="set-weight" type="number" min="0" step="0.5" placeholder="kg / BW" aria-label="Gewicht set '+(i+1)+'"><label class="effort-field">Inspanning<select class="effort-rating" aria-label="Inspanning set '+(i+1)+'"><option value="easy">Licht</option><option value="moderate" selected>Goed</option><option value="hard">Zwaar</option></select></label><label class="set-complete-label"><input type="checkbox" class="set-done" aria-label="Set '+(i+1)+' afgerond"></label>';
           log.appendChild(cell)
         }
       }
