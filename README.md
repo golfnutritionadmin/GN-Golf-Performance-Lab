@@ -1,5 +1,11 @@
-# GN Golf Performance Lab — testversie 0.61
+# GN Golf Performance Lab — testversie 0.76
 
+
+## v0.76
+- Herstelt de zichtbaarheid van oefenknoppen en setinvoer door de conflicterende CSS-hide-regel te begrenzen.
+- Gebruikt één gedelegeerde knop voor setinvoer per oefening; voorkomt dubbele bediening.
+- Opslag naar localStorage meldt nu expliciet wanneer het apparaat opslaan weigert.
+- Service-worker-cache verhoogd zodat iPhone/iPad de bijgewerkte appbestanden opnieuw ophaalt.
 
 Zelfstandige mobiele webapp/PWA, gehost als aparte Render Static Site.
 
