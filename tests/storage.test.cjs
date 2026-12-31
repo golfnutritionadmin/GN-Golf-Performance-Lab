@@ -87,3 +87,21 @@ test("normalize repairs malformed active workout drafts", () => {
   assert.equal(value.activeSession.draft.goblet.length, 1);
   assert.equal(value.activeSession.draft.row, undefined);
 });
+test("goal exercise pool respects equipment, level and restrictions", () => {
+  const window = {};
+  vm.runInNewContext(fs.readFileSync("gn-program-selection.js", "utf8"), { window });
+  const exercises = {
+    weights: { equipment: ["full", "home"], level: "beginner" },
+    bands: { equipment: ["full", "bands"], level: "beginner" },
+    jump: { equipment: ["full", "home"], level: "advanced", highImpact: true, explosive: true },
+    mat: { equipment: ["full", "home", "bands"], level: "beginner" }
+  };
+  const slots = [
+    { options: ["weights", "bands", "jump"] },
+    { options: ["mat", "bands"] }
+  ];
+  const pool = window.GNProgramSelection.buildPool(slots, exercises, "bands", "beginner", true, []);
+  assert.deepEqual(Array.from(pool), ["bands", "mat"]);
+  const swapped = window.GNProgramSelection.buildPool(slots, exercises, "bands", "beginner", true, ["weights", "mat"]);
+  assert.deepEqual(Array.from(swapped), ["bands", "mat"]);
+});
