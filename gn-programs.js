@@ -170,7 +170,7 @@ page.querySelector("[data-alt-confirm]").onclick=function(){page.remove();confir
     var host=document.getElementById("savedRoutines");if(!host)return;
     var routines=Array.isArray(state.routines)?state.routines.filter(function(r){return !r.sample}):[];
     if(!routines.length)return;
-    var maxWeeks=Math.max.apply(null,routines.map(function(r){return Number(r.blockWeeks)||4}));
+    var maxWeeks=Math.min(52,Math.max(1,Math.max.apply(null,routines.map(function(r){var weeks=parseInt(r.blockWeeks,10);return Number.isFinite(weeks)&&weeks>0?weeks:4}))));
     var history=Array.isArray(state.workoutHistory)?state.workoutHistory:[];
     var html='<div class="schedule-shell"><div class="eyebrow" style="color:#c8ed75">JOUW TRAININGSBLOK</div><h2 style="margin:5px 0;color:#fff">Trainingsschema</h2><p style="color:#aab8b0;font-size:13px">Open een week om je trainingen te bekijken. Je trainingsregistraties worden automatisch aan je voortgang gekoppeld.</p><div class="schedule-tabs"><span class="active">Schema</span><span>Overzicht</span></div>';
     for(var week=1;week<=maxWeeks;week++){
@@ -206,7 +206,7 @@ page.querySelector("[data-alt-confirm]").onclick=function(){page.remove();confir
       if(button.disabled)return;
       var cleanIds=(ids||[]).filter(function(id,index,list){return EXERCISES[id]&&list.indexOf(id)===index});
       if(cleanIds.length<3||cleanIds.length>6){toast("Selecteer 3 tot 6 geldige oefeningen en probeer opnieuw.");return}
-      var routine={id:"routine-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),name:name.value.trim()||suggestRoutineName(cleanIds),day:day.value||"Flexibel",goal:current,ids:cleanIds,level:document.getElementById("level").value,equipment:document.getElementById("equipment").value,frequency:document.getElementById("frequency").value,blockWeeks:document.getElementById("blockWeeks").value||"6",createdAt:new Date().toISOString()};
+      var routine={id:"routine-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),name:name.value.trim()||suggestRoutineName(cleanIds),day:day.value||"Flexibel",goal:current,ids:cleanIds,level:document.getElementById("level").value,equipment:document.getElementById("equipment").value,frequency:document.getElementById("frequency").value,blockWeeks:String(Math.min(52,Math.max(1,parseInt(document.getElementById("blockWeeks").value,10)||6))),createdAt:new Date().toISOString()};
       var previousRoutines=(state.routines||[]).slice(),previousSelected=(state.selectedExerciseIds||[]).slice(),previousActive=state.activeRoutineId,previousCustom=state.customProgram,previousMode=state.programMode;
       button.disabled=true;button.textContent="Opslaan…";
       state.selectedExerciseIds=cleanIds;state.routines=previousRoutines.concat([routine]);state.activeRoutineId=routine.id;state.customProgram=routine;state.programMode="saved";
@@ -214,7 +214,7 @@ page.querySelector("[data-alt-confirm]").onclick=function(){page.remove();confir
         state.routines=previousRoutines;state.selectedExerciseIds=previousSelected;state.activeRoutineId=previousActive;state.customProgram=previousCustom;state.programMode=previousMode;
         button.disabled=false;button.textContent="Opnieuw proberen";toast("Programma niet opgeslagen. Controleer de opslagruimte of exporteer eerst een back-up.");return;
       }
-      overlay.remove();renderPlan();renderRoutineLibrary();scrollToProgramTop();toast("Programma opgeslagen in je trainingsbibliotheek.");
+      overlay.remove();renderPlan();scrollToProgramTop();toast("Programma opgeslagen in je trainingsbibliotheek.");
     };
     setTimeout(function(){name.focus()},50);
   }
