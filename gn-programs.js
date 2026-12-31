@@ -293,14 +293,15 @@ page.querySelector("[data-alt-confirm]").onclick=function(){page.remove();confir
   function formatDuration(seconds){seconds=Math.max(0,Number(seconds)||0);var h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60),s=seconds%60;return h?(h+" u "+m+" min"):m+" min "+s+" sec"}
   function renderWorkoutHistory(){
     var host=document.getElementById("history");if(!host)return;
-    var sessions=Array.isArray(state.workoutHistory)?state.workoutHistory:[];
+    var sessions=(Array.isArray(state.workoutHistory)?state.workoutHistory:[]).filter(function(session){return !!session&&Array.isArray(session.exercises)});
     var section=document.createElement("section");section.innerHTML="<h3 style='margin-top:22px'>Afgeronde trainingssessies</h3>";
     if(!sessions.length){section.innerHTML+='<p class="muted">Afgeronde trainingen met tijd en setgegevens verschijnen hier.</p>'}
     sessions.forEach(function(session){
-      var detail=document.createElement("details");detail.className="workout-history-item";
-      var date=new Date(session.date).toLocaleString("nl-NL",{dateStyle:"medium",timeStyle:"short"});
-      var summary=document.createElement("summary");summary.innerHTML="<b>"+session.routineName+"</b><span class='muted'>"+date+" · "+formatDuration(session.durationSeconds)+" · "+session.exercises.length+" oefeningen</span>";detail.appendChild(summary);
-      session.exercises.forEach(function(ex){var row=document.createElement("div");row.className="workout-history-exercise";var lines=ex.sets.map(function(set,index){var parts=["Set "+(index+1)];if(set.weight!==""&&set.weight!==undefined)parts.push(set.weight+" kg");if(set.resistance)parts.push("weerstand "+set.resistance);if(set.reps)parts.push(set.reps+" herh.");if(set.duration)parts.push(set.duration+" min/sec");parts.push(set.effort==="easy"?"makkelijk":set.effort==="hard"?"moeilijk":"goed");return parts.join(" · ")});row.innerHTML="<b>"+ex.name+"</b><small>"+lines.join("<br>")+"</small>";detail.appendChild(row)});
+      var exercises=session.exercises.filter(function(ex){return !!ex&&Array.isArray(ex.sets)});
+      var timestamp=Date.parse(session.date),date=Number.isFinite(timestamp)?new Date(timestamp).toLocaleString("nl-NL",{dateStyle:"medium",timeStyle:"short"}):"Datum onbekend";
+      var summary=document.createElement("summary");summary.innerHTML="<b>"+safe(session.routineName||"Training")+"</b><span class='muted'>"+safe(date)+" · "+formatDuration(session.durationSeconds)+" · "+exercises.length+" oefeningen</span>";
+      var detail=document.createElement("details");detail.className="workout-history-item";detail.appendChild(summary);
+      exercises.forEach(function(ex){var row=document.createElement("div");row.className="workout-history-exercise";var lines=ex.sets.filter(function(set){return !!set&&typeof set==="object"}).map(function(set,index){var parts=["Set "+(index+1)];if(set.weight!==""&&set.weight!==undefined)parts.push(safe(set.weight)+" kg");if(set.resistance)parts.push("weerstand "+safe(set.resistance));if(set.reps)parts.push(safe(set.reps)+" herh.");if(set.duration)parts.push(safe(set.duration)+" min/sec");parts.push(set.effort==="easy"?"makkelijk":set.effort==="hard"?"moeilijk":"goed");return parts.join(" · ")});row.innerHTML="<b>"+safe(ex.name||"Oefening")+"</b><small>"+lines.join("<br>")+"</small>";detail.appendChild(row)});
       section.appendChild(detail);
     });
     host.appendChild(section);
@@ -316,7 +317,7 @@ page.querySelector("[data-alt-confirm]").onclick=function(){page.remove();confir
     Array.from(new Set(state.exerciseLogs.filter(function(l){return l&&l.id&&Array.isArray(l.sets)}).map(function(l){return l.id}))).forEach(function(id){
       var logs=state.exerciseLogs.filter(function(l){return l&&l.id===id&&Array.isArray(l.sets)}),last=logs[logs.length-1],prev=logs.length>1?logs[logs.length-2]:null;
       var line=document.createElement("div");line.className="log";
-      line.innerHTML="<b>"+last.name+"</b><br><span class='muted'>Laatste: "+last.sets.map(function(z){return (z.weight?z.weight+" kg × ":"")+z.reps+" reps"}).join(" · ")+"</span>"+(prev?"<br><span class='muted'>Vorige: "+prev.sets.map(function(z){return (z.weight?z.weight+" kg × ":"")+z.reps+" reps"}).join(" · ")+"</span>":"");
+      line.innerHTML="<b>"+safe(last.name||"Oefening")+"</b><br><span class='muted'>Laatste: "+last.sets.filter(function(z){return !!z&&typeof z==="object"}).map(function(z){return (z.weight?safe(z.weight)+" kg × ":"")+safe(z.reps)+" reps"}).join(" · ")+"</span>"+(prev?"<br><span class='muted'>Vorige: "+prev.sets.filter(function(z){return !!z&&typeof z==="object"}).map(function(z){return (z.weight?safe(z.weight)+" kg × ":"")+safe(z.reps)+" reps"}).join(" · ")+"</span>":"");
       section.appendChild(line);
     });host.appendChild(section);
   };
