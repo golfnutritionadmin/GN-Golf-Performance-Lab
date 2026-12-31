@@ -20,7 +20,7 @@
   fields.forEach(function(pair){var el=document.getElementById(pair[0]),v=el.value.trim();if(v===""){a[pair[1]]="";return}var n=Number(v);if(!Number.isInteger(n)||n<0||n>pair[2])invalid=true;else{a[pair[1]]=n;count++}});
   if(invalid){toast("Controleer de ingevulde waarden.");return}
   if(!count){toast("Vul minimaal één meting in.");return}
-  state.assessments.unshift(a);persist();showAssessments();toast("Fysieke meting opgeslagen.");
+  var previous=state.assessments.slice();state.assessments.unshift(a);if(!persist()){state.assessments=previous;toast("Meting niet opgeslagen. Je bestaande metingen zijn behouden.");return}showAssessments();toast("Fysieke meting opgeslagen.");
  };
  showAssessments();
  window.addEventListener("gn:data-imported",showAssessments);
