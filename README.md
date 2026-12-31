@@ -1,3 +1,11 @@
+## Accountverplichting: instelbaar
+
+- Standaard is een Medusa-account **niet verplicht**; de webapp blijft zelfstandig bruikbaar.
+- De platformconfiguratie ondersteunt `GN_PLATFORM_CONFIG.accountRequired`: `false` = optioneel, `true` = verplicht.
+- Dit is een centrale beleidsinstelling, niet een gebruikersvoorkeur. In de huidige statische testversie wordt zij voorbereid als deploymentconfiguratie; er is nog geen beheerknop of echte login/backend.
+- Zodra de Medusa-authenticatie en GN-backend zijn aangesloten, moet de backend deze instelling leveren en afdwingen vóór toegang tot accountgebonden data. Alleen een frontend-vinkje mag nooit beveiliging afdwingen.
+- De instelling moet later via een beheerdersschakelaar in de GN-beheeromgeving kunnen worden omgezet, zonder nieuwe app-build.
+
 # GN Golf Performance Lab — Medusa account foundation
 
 ## Account- en backendarchitectuur
