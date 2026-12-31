@@ -14,6 +14,13 @@
 - Warm-up/cool-down en oefeningdetails blijven via de workoutmodule beschikbaar.
 - Service-worker-cache verhoogd naar 86 en de nieuwe module staat in de precache.
 
+## v0.78 — centrale opslaglaag
+- Lokale opslag en JSON-back-up zijn ondergebracht in `gn-storage.js`.
+- Eén normalisatie- en validatielaag voor laden, opslaan, exporteren en importeren.
+- Bestaande opslagkey `gnGolfLab02` behouden; bestaande data blijft compatibel en wordt niet gewist.
+- Import valideert eerst het volledige back-upbestand voordat de actieve appstatus wordt vervangen.
+- Service-worker-cache verhoogd naar 87 en opslagmodule toegevoegd aan de precache.
+
 Zelfstandige mobiele webapp/PWA, gehost als aparte Render Static Site.
 
 ## Testen
