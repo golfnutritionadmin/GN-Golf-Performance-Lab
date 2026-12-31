@@ -68,7 +68,7 @@ saveButton.onclick=function(){
  if(Object.keys(values).some(function(k){return values[k]===null})){window.toast("Controleer de getallen. Gebruik alleen waarden vanaf nul.");return}
  if(!Object.keys(values).some(function(k){return values[k]!==""})){window.toast("Vul minimaal één golfmeting in.");return}
  if(!dateInput.value){window.toast("Kies de datum van de meting.");return}
- var before=state.metrics.slice(),record=editId?state.metrics.find(function(m){return (m.manualId||m.id)===editId}):null;
+ var before=JSON.parse(JSON.stringify(state.metrics||[])),record=editId?state.metrics.find(function(m){return (m.manualId||m.id)===editId}):null;
  if(editId&&!record){window.toast("Deze meting is niet meer beschikbaar. Vernieuw het overzicht.");clearForm();return}
  var data={date:dateInput.value,club:clubInput.value.trim(),source:"manual",manualId:editId||("manual-"+Date.now()),ch:values.ch,ball:values.ball,carry:values.carry,spin:values.spin,launch:values.launch,path:values.path,face:values.face};
  if(record)Object.assign(record,data);else state.metrics.unshift(data);
