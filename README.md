@@ -21,6 +21,11 @@
 - Import valideert eerst het volledige back-upbestand voordat de actieve appstatus wordt vervangen.
 - Service-worker-cache verhoogd naar 87 en opslagmodule toegevoegd aan de precache.
 
+## v0.80 — betrouwbare sessieopslag
+- Starten hervat een onafgeronde sessie alleen als het programma en trainingsdoel overeenkomen.
+- Afronden schrijft de volledige sessie in één opslagtransactie; bij opslagfout blijft de actieve sessie behouden en worden de invoervelden niet gewist.
+- Herhalingstellingen, setlogs en sessiehistorie worden niet dubbel toegevoegd.
+
 ## v0.79 — gescheiden applicatiemodules
 - Alle JavaScript is uit `index.html` gehaald en staat in featuregerichte bestanden.
 - `gn-core.js` en `gn-storage.js` verzorgen de kern en opslag; `gn-programs.js`, `gn-assessments.js`, `gn-golf-import.js`, `gn-exercise-library-ui.js`, `gn-profile.js`, `gn-profile-optional.js`, `gn-dashboard.js` en `gn-planner.js` zijn gescheiden modules.
