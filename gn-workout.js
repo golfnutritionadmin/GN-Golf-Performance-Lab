@@ -84,9 +84,11 @@ document.addEventListener("click",function(e){
  e.preventDefault();e.stopImmediatePropagation();
  if(!window.state)return;
  /* Every explicit start is a genuinely new workout. Never resume stale draft/session data. */
- state.activeSession={routineId:state.customProgram&&state.customProgram.id||"",routineName:state.customProgram&&state.customProgram.name||"Mijn programma",goal:state.goal||"",startedAt:new Date().toISOString(),elapsedSeconds:0,runningSince:new Date().toISOString(),draft:{}};
+ var previousSession=state.activeSession,previousMode=state.programMode,now=new Date().toISOString(),routineId=state.customProgram&&state.customProgram.id||"";
+ if(!state.activeSession||state.activeSession.routineId!==routineId){state.activeSession={routineId:routineId,routineName:state.customProgram&&state.customProgram.name||((window.DB&&DB[current]&&DB[current].title)||"Mijn programma"),goal:state.goal||"",startedAt:now,elapsedSeconds:0,runningSince:now,draft:{}}}
+ else if(!state.activeSession.runningSince){state.activeSession.runningSince=now}
  state.programMode="training";
- if(typeof window.persist==="function")persist();
+ if(typeof window.persist==="function"&&!persist()){state.activeSession=previousSession;state.programMode=previousMode;return}
  try{window.renderPlan();var program=document.getElementById("program");if(program)program.scrollIntoView({block:"start",behavior:"smooth"});if(typeof window.toast==="function")toast("Training gestart. Je volledige trainingsschema staat klaar.")}
  catch(err){console.error("GN start training",err);state.programMode="saved";if(typeof window.persist==="function")persist();if(typeof window.toast==="function")toast("Starten lukte niet. Je programma is niet gewijzigd.")}
 },true);

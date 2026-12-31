@@ -611,9 +611,20 @@ page.querySelector("[data-alt-confirm]").onclick=function(){page.remove();confir
     var session={id:"session-"+Date.now(),routineId:state.activeSession&&state.activeSession.routineId||state.activeRoutineId||"",routineName:state.activeSession&&state.activeSession.routineName||DB[current].title,goal:DB[current].title,date:date,startedAt:state.activeSession&&state.activeSession.startedAt||date,completedAt:date,durationSeconds:elapsed,exercises:entries};
     state.workoutHistory=Array.isArray(state.workoutHistory)?state.workoutHistory:[];state.workoutHistory.unshift(session);
     state.history.unshift({date:new Date(date).toLocaleDateString("nl-NL"),goal:session.routineName,exercises:saved,durationSeconds:elapsed});
-    state.activeSession=null;persist();renderProgress();
+    var before={sessions:state.sessions,history:state.history.slice(),exerciseLogs:state.exerciseLogs.slice(),workoutHistory:state.workoutHistory.slice(),activeSession:state.activeSession,programMode:state.programMode};
+    entries.forEach(function(entry){state.exerciseLogs.push(entry)});
+    state.sessions=(state.sessions||0)+1;
+    var session={id:"session-"+Date.now(),routineId:state.activeSession&&state.activeSession.routineId||state.activeRoutineId||"",routineName:state.activeSession&&state.activeSession.routineName||DB[current].title,goal:DB[current].title,date:date,startedAt:state.activeSession&&state.activeSession.startedAt||date,completedAt:date,durationSeconds:elapsed,exercises:entries};
+    state.workoutHistory.unshift(session);
+    state.history.unshift({date:new Date(date).toLocaleDateString("nl-NL"),goal:session.routineName,exercises:entries.length,durationSeconds:elapsed});
+    state.activeSession=null;state.programMode="saved";
+    if(!persist()){
+      state.sessions=before.sessions;state.history=before.history;state.exerciseLogs=before.exerciseLogs;state.workoutHistory=before.workoutHistory;state.activeSession=before.activeSession;state.programMode=before.programMode;
+      toast("Training niet afgerond. Je invoer blijft open; maak ruimte vrij of exporteer eerst een back-up.");return;
+    }
+    renderProgress();
     document.querySelectorAll("#exercises .set-weight,#exercises .set-reps,#exercises .set-duration,#exercises .set-resistance").forEach(function(input){input.value=""});
-    state.programMode="saved";persist();renderPlan();toast("Training opgeslagen · "+formatDuration(elapsed)+". Je kunt de volledige training terugzien bij Mijn voortgang.");
+    renderPlan();toast("Training opgeslagen · "+formatDuration(elapsed)+". Je kunt de volledige training terugzien bij Mijn voortgang.");
   };
   function formatDuration(seconds){seconds=Math.max(0,Number(seconds)||0);var h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60),s=seconds%60;return h?(h+" u "+m+" min"):m+" min "+s+" sec"}
   function renderWorkoutHistory(){
