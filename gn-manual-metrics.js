@@ -53,12 +53,12 @@ function renderProgramBaseline(){
  var panel=program.querySelector(".panel");if(!panel)return;
  var card=document.getElementById("gnGolfBaseline");if(!card){card=document.createElement("div");card.id="gnGolfBaseline";card.className="why";panel.appendChild(card)}
  var m=(state.metrics||[]).slice().sort(function(a,b){return new Date(b.date||0)-new Date(a.date||0)})[0];
- var goal=String(state.goal||"speed"),metric=goal==="distance"?"carry":goal==="rotation"?"ball":"ch";
- var label=metric==="carry"?"Carryafstand":metric==="ball"?"Ballsnelheid":"Clubhead speed",unit=metric==="carry"?"m":"mph";
+ var goal=String(state.goal||"speed"),metric=goal==="distance"?"carry":goal==="rotation"?"path":goal==="consistency"?"face":goal==="stability"?"":goal==="endurance"?"carry":"ch";
+ var label=metric==="carry"?"Carryafstand":metric==="path"?"Club path":metric==="face"?"Face angle":"Clubhead speed",unit=metric==="carry"?"m":metric?"°":"—";
  card.textContent="";
  var h=document.createElement("b");h.textContent="Golfuitgangspunt voor dit trainingsdoel";card.appendChild(h);
  var p=document.createElement("p");p.style.margin="6px 0 0";
- if(!m||m[metric]===""||m[metric]===undefined){p.textContent="Nog geen "+label.toLowerCase()+" vastgelegd. Voeg op Mijn voortgang een handmatige golfmeting toe. Je gekozen trainingsdoel blijft leidend; er worden geen prestaties of normen verondersteld."}
+ if(!metric){p.textContent="Voor dit doel bestaat geen directe launch-monitorwaarde. Gebruik je golfmetingen als aanvullende context en volg de fysieke ontwikkeling via je trainingshistorie."}else if(!m||m[metric]===""||m[metric]===undefined){p.textContent="Nog geen "+label.toLowerCase()+" vastgelegd. Voeg op Mijn voortgang een handmatige golfmeting toe. Je gekozen trainingsdoel blijft leidend; er worden geen prestaties of normen verondersteld."}
  else{p.textContent=label+": "+fmt(m[metric])+" "+unit+(m.club?" · "+m.club:"")+" · gemeten op "+dateLabel(String(m.date||"").slice(0,10))+". Gebruik dit als nulmeting en herhaal onder vergelijkbare omstandigheden om ontwikkeling te volgen."}
  card.appendChild(p);
 }
