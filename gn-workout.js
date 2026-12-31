@@ -90,7 +90,7 @@ document.addEventListener("click",function(e){
  state.programMode="training";
  if(typeof window.persist==="function"&&!persist()){state.activeSession=previousSession;state.programMode=previousMode;return}
  try{window.renderPlan();var program=document.getElementById("program");if(program)program.scrollIntoView({block:"start",behavior:"smooth"});if(typeof window.toast==="function")toast("Training gestart. Je volledige trainingsschema staat klaar.")}
- catch(err){console.error("GN start training",err);state.programMode="saved";if(typeof window.persist==="function")persist();if(typeof window.toast==="function")toast("Starten lukte niet. Je programma is niet gewijzigd.")}
+ catch(err){console.error("GN start training",err);state.activeSession=previousSession;state.programMode=previousMode;if(typeof window.persist==="function")persist();if(typeof window.toast==="function")toast("Starten lukte niet. Je programma is niet gewijzigd.")}
 },true);
 
 
