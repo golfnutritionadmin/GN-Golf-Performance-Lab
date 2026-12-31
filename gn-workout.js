@@ -85,7 +85,7 @@ document.addEventListener("click",function(e){
  if(!window.state)return;
  /* Every explicit start is a genuinely new workout. Never resume stale draft/session data. */
  var previousSession=state.activeSession,previousMode=state.programMode,now=new Date().toISOString(),routineId=state.customProgram&&state.customProgram.id||"";
- if(!state.activeSession||state.activeSession.routineId!==routineId){state.activeSession={routineId:routineId,routineName:state.customProgram&&state.customProgram.name||((window.DB&&DB[current]&&DB[current].title)||"Mijn programma"),goal:state.goal||"",startedAt:now,elapsedSeconds:0,runningSince:now,draft:{}}}
+ if(!state.activeSession||state.activeSession.routineId!==routineId||state.activeSession.goal!==(state.goal||"")){state.activeSession={routineId:routineId,routineName:state.customProgram&&state.customProgram.name||((window.DB&&DB[current]&&DB[current].title)||"Mijn programma"),goal:state.goal||"",startedAt:now,elapsedSeconds:0,runningSince:now,draft:{}}}
  else if(!state.activeSession.runningSince){state.activeSession.runningSince=now}
  state.programMode="training";
  if(typeof window.persist==="function"&&!persist()){state.activeSession=previousSession;state.programMode=previousMode;return}
