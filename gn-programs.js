@@ -158,7 +158,7 @@ page.querySelector("[data-alt-confirm]").onclick=function(){page.remove();confir
       state.customProgram=routine;state.activeRoutineId=routine.id;current=routine.goal;state.goal=current;state.programMode="saved";document.querySelectorAll(".page").forEach(function(page){page.classList.toggle("active",page.id==="builder")});document.querySelectorAll("[data-page]").forEach(function(btn){btn.classList.toggle("active",btn.dataset.page==="builder")});persist();
       document.querySelectorAll("[data-goal]").forEach(function(btn){btn.classList.toggle("selected",btn.dataset.goal===current)});
       document.getElementById("level").value=routine.level||"beginner";document.getElementById("equipment").value=routine.equipment||"home";document.getElementById("frequency").value=routine.frequency||"2";document.getElementById("blockWeeks").value=routine.blockWeeks||"4";
-      renderPlan();document.getElementById("program").scrollIntoView({behavior:"smooth"});
+      renderPlan();scrollToProgramTop();
     }
     Array.from(host.querySelectorAll(".sample-start")).forEach(function(button){
       button.onclick=function(){var sample=samples.find(function(item){return item.id===button.closest("[data-sample]").dataset.sample});var copy=Object.assign({},sample,{id:"routine-"+Date.now(),sample:false,createdAt:new Date().toISOString()});state.routines=state.routines||[];state.routines.push(copy);openRoutine(copy);toast("Voorbeeld toegevoegd aan Mijn programma’s.")};
@@ -186,6 +186,12 @@ page.querySelector("[data-alt-confirm]").onclick=function(){page.remove();confir
     host.querySelectorAll(".schedule-open").forEach(function(btn){btn.onclick=function(){var id=btn.closest("[data-schedule-routine]").dataset.scheduleRoutine;var target=host.querySelector('[data-routine="'+id+'"] .routine-start');if(target)target.click()}});
   }
   renderRoutineLibrary=function(){originalRoutineLibrary();renderTrainingSchedule()};window.renderRoutineLibrary=renderRoutineLibrary;
+  function scrollToProgramTop(){
+    var target=document.getElementById("program");
+    if(!target)return;
+    target.style.scrollMarginTop="12px";
+    target.scrollIntoView({behavior:"smooth",block:"start",inline:"nearest"});
+  }
   function openRoutineDetails(ids){
     var old=document.getElementById("gnRoutineDetails");if(old)old.remove();
     var overlay=document.createElement("div");overlay.id="gnRoutineDetails";overlay.style.cssText="position:fixed;inset:0;z-index:100000;background:rgba(5,10,7,.78);display:flex;align-items:flex-end;justify-content:center;padding:16px 12px calc(16px + env(safe-area-inset-bottom));";
@@ -196,12 +202,23 @@ page.querySelector("[data-alt-confirm]").onclick=function(){page.remove();confir
     overlay.querySelector("[data-cancel]").onclick=function(){overlay.remove()};
     overlay.onclick=function(e){if(e.target===overlay)overlay.remove()};
     overlay.querySelector("[data-confirm]").onclick=function(){
-      var routine={id:"routine-"+Date.now(),name:name.value.trim()||suggestRoutineName(ids),day:day.value||"Flexibel",goal:current,ids:ids,level:document.getElementById("level").value,equipment:document.getElementById("equipment").value,frequency:document.getElementById("frequency").value,blockWeeks:document.getElementById("blockWeeks").value||"6",createdAt:new Date().toISOString()};
-      state.selectedExerciseIds=ids;state.routines=state.routines||[];state.routines.push(routine);state.activeRoutineId=routine.id;state.customProgram=routine;state.programMode="saved";persist();overlay.remove();renderPlan();toast("Training opgeslagen in je trainingsbibliotheek.");
+      var button=overlay.querySelector("[data-confirm]");
+      if(button.disabled)return;
+      var cleanIds=(ids||[]).filter(function(id,index,list){return EXERCISES[id]&&list.indexOf(id)===index});
+      if(cleanIds.length<3||cleanIds.length>6){toast("Selecteer 3 tot 6 geldige oefeningen en probeer opnieuw.");return}
+      var routine={id:"routine-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),name:name.value.trim()||suggestRoutineName(cleanIds),day:day.value||"Flexibel",goal:current,ids:cleanIds,level:document.getElementById("level").value,equipment:document.getElementById("equipment").value,frequency:document.getElementById("frequency").value,blockWeeks:document.getElementById("blockWeeks").value||"6",createdAt:new Date().toISOString()};
+      var previousRoutines=(state.routines||[]).slice(),previousSelected=(state.selectedExerciseIds||[]).slice(),previousActive=state.activeRoutineId,previousCustom=state.customProgram,previousMode=state.programMode;
+      button.disabled=true;button.textContent="Opslaan…";
+      state.selectedExerciseIds=cleanIds;state.routines=previousRoutines.concat([routine]);state.activeRoutineId=routine.id;state.customProgram=routine;state.programMode="saved";
+      if(!persist()){
+        state.routines=previousRoutines;state.selectedExerciseIds=previousSelected;state.activeRoutineId=previousActive;state.customProgram=previousCustom;state.programMode=previousMode;
+        button.disabled=false;button.textContent="Opnieuw proberen";toast("Programma niet opgeslagen. Controleer de opslagruimte of exporteer eerst een back-up.");return;
+      }
+      overlay.remove();renderPlan();renderRoutineLibrary();scrollToProgramTop();toast("Programma opgeslagen in je trainingsbibliotheek.");
     };
     setTimeout(function(){name.focus()},50);
   }
-  function updateStickyProgramBar(){var bar=document.getElementById("stickyProgramBar");if(!bar)return;var selecting=state.programMode==="select",saved=state.programMode==="saved";bar.style.display=(selecting||saved)?"flex":"none";var selectedIds=Array.from(document.querySelectorAll("#exercises .exercise")).filter(function(card){var cb=card.querySelector(".exercise-enabled");return cb&&cb.checked}).map(function(card){return card.dataset.exercise});var count=selecting?selectedIds.length:(state.customProgram&&state.customProgram.ids?state.customProgram.ids.length:0);var label=bar.querySelector(".sticky-count"),button=bar.querySelector("button");label.textContent=selecting?count+" van 3–6 oefeningen geselecteerd":count+" oefeningen in jouw programma";button.textContent=selecting?"Creëer programma":"Start programma";button.disabled=selecting&&(count<3||count>6);button.onclick=function(){if(selecting){var ids=Array.from(document.querySelectorAll("#exercises .exercise")).filter(function(card){var cb=card.querySelector(".exercise-enabled");return cb&&cb.checked}).map(function(card){return card.dataset.exercise});if(ids.length<3||ids.length>6){toast("Selecteer minimaal 3 en maximaal 6 oefeningen.");return}openRoutineDetails(ids)}else if(saved){if(!state.activeSession||state.activeSession.routineId!==(state.customProgram&&state.customProgram.id)){state.activeSession={routineId:state.customProgram&&state.customProgram.id||"",routineName:state.customProgram&&state.customProgram.name||DB[current].title,goal:DB[current].title,startedAt:new Date().toISOString(),elapsedSeconds:0,runningSince:new Date().toISOString(),draft:{}}}else if(!state.activeSession.runningSince){state.activeSession.runningSince=new Date().toISOString()}state.programMode="training";persist();renderPlan();document.getElementById("program").scrollIntoView({behavior:"smooth"});toast("Training gestart. De tijd wordt bijgehouden.")}}};
+  function updateStickyProgramBar(){var bar=document.getElementById("stickyProgramBar");if(!bar)return;var selecting=state.programMode==="select",saved=state.programMode==="saved";bar.style.display=(selecting||saved)?"flex":"none";var selectedIds=Array.from(document.querySelectorAll("#exercises .exercise")).filter(function(card){var cb=card.querySelector(".exercise-enabled");return cb&&cb.checked}).map(function(card){return card.dataset.exercise});var count=selecting?selectedIds.length:(state.customProgram&&state.customProgram.ids?state.customProgram.ids.length:0);var label=bar.querySelector(".sticky-count"),button=bar.querySelector("button");label.textContent=selecting?count+" van 3–6 oefeningen geselecteerd":count+" oefeningen in jouw programma";button.textContent=selecting?"Creëer programma":"Start programma";button.disabled=selecting&&(count<3||count>6);button.onclick=function(){if(selecting){var ids=Array.from(document.querySelectorAll("#exercises .exercise")).filter(function(card){var cb=card.querySelector(".exercise-enabled");return cb&&cb.checked}).map(function(card){return card.dataset.exercise});if(ids.length<3||ids.length>6){toast("Selecteer minimaal 3 en maximaal 6 oefeningen.");return}openRoutineDetails(ids)}else if(saved){if(!state.activeSession||state.activeSession.routineId!==(state.customProgram&&state.customProgram.id)){state.activeSession={routineId:state.customProgram&&state.customProgram.id||"",routineName:state.customProgram&&state.customProgram.name||DB[current].title,goal:DB[current].title,startedAt:new Date().toISOString(),elapsedSeconds:0,runningSince:new Date().toISOString(),draft:{}}}else if(!state.activeSession.runningSince){state.activeSession.runningSince=new Date().toISOString()}state.programMode="training";if(!persist()){state.programMode="saved";state.activeSession=null;toast("Training kon niet worden gestart omdat opslaan niet lukt.");return}renderPlan();scrollToProgramTop();toast("Training gestart. De tijd wordt bijgehouden.")}}};
   function ensureStickyProgramBar(){if(document.getElementById("stickyProgramBar"))return;var bar=document.createElement("div");bar.id="stickyProgramBar";bar.innerHTML='<span class="sticky-count">0 van 3–4 oefeningen geselecteerd</span><button type="button" class="btn" disabled>Creëer mijn programma</button>';document.body.appendChild(bar)}
   ensureStickyProgramBar();
   
