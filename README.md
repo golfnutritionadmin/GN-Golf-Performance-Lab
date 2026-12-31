@@ -183,6 +183,7 @@ Geen accounts, cloudsync, backend, automatische golfdata-import of Garmin R10/Tr
 
 - De voortgangspagina vergelijkt het gemiddelde van clubhead speed, ball speed en carry in de 30 dagen vóór de eerste afgeronde training met de 30 dagen na de laatste afgeronde training.
 - Per variabele zijn minimaal drie gedateerde metingen per periode nodig voordat een resultaat wordt getoond.
+- Als meerdere clubs in de meetgegevens voorkomen, moet eerst één club worden gekozen; verschillende clubs worden niet ongemerkt samengevoegd.
 - Alleen herkende datums en de genormaliseerde velden `ch`, `ball` en `carry` worden meegenomen. Onbekende eenheden worden niet omgerekend of geraden.
 - De vergelijking is beschrijvend en bewijst geen causaal trainingseffect. Voor een eerlijke vergelijking moeten club, meetopstelling en omstandigheden zoveel mogelijk gelijk blijven.
 - Dit is een eerste analysefundering; latere versies kunnen trainingsblokken, clubfilters, spreiding en statistische betrouwbaarheid toevoegen.
