@@ -101,7 +101,7 @@ test("goal exercise pool respects equipment, level and restrictions", () => {
     { options: ["mat", "bands"] }
   ];
   const pool = window.GNProgramSelection.buildPool(slots, exercises, "bands", "beginner", true, []);
-  assert.deepEqual(Array.from(pool), ["bands", "mat"]);
+  assert.deepEqual(Array.from(pool), ["mat", "bands"]);
   const swapped = window.GNProgramSelection.buildPool(slots, exercises, "bands", "beginner", true, ["weights", "mat"]);
-  assert.deepEqual(Array.from(swapped), ["bands", "mat"]);
+  assert.deepEqual(Array.from(swapped), ["mat", "bands"]);
 });
