@@ -171,8 +171,24 @@ function handleChange(event){var target=event.target;if(target&&typeof target.ma
 document.addEventListener("click",handleClick,true);
 document.addEventListener("input",handleInput);
 document.addEventListener("change",handleChange);
-window.addEventListener("pagehide",captureDrafts);
-document.addEventListener("visibilitychange",function(){if(document.hidden)captureDrafts()});
+function pauseClockAndSave(){
+ if(active()&&state.activeSession.runningSince){
+  var started=Date.parse(state.activeSession.runningSince);
+  if(Number.isFinite(started))state.activeSession.elapsedSeconds=Math.max(0,Number(state.activeSession.elapsedSeconds)||0)+Math.max(0,Math.floor((Date.now()-started)/1000));
+  state.activeSession.runningSince=null;
+ }
+ captureDrafts();
+}
+/* A restored session must never count time while the app was closed. Freeze
+   any previously running clock on startup; tapping Start resumes it. */
+if(active()&&state.activeSession.runningSince){
+ var restoredStart=Date.parse(state.activeSession.runningSince);
+ if(Number.isFinite(restoredStart))state.activeSession.elapsedSeconds=Math.max(0,Number(state.activeSession.elapsedSeconds)||0)+Math.max(0,Math.floor((Date.now()-restoredStart)/1000));
+ state.activeSession.runningSince=null;
+ if(typeof window.persist==="function")window.persist();
+}
+window.addEventListener("pagehide",pauseClockAndSave);
+document.addEventListener("visibilitychange",function(){if(document.hidden)pauseClockAndSave()});
 window.GNWorkout={refresh:ensureControls,save:captureDrafts,version:"1.0.0"};
 var observer=new MutationObserver(ensureControls);observer.observe(document.body,{childList:true,subtree:true});
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){ensureControls();if(active()&&typeof window.renderPlan==="function")window.renderPlan()});
