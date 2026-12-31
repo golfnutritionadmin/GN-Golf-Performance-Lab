@@ -49,12 +49,15 @@
   function decorate(){
     document.querySelectorAll("#exercises .exercise").forEach(function(card,cardIndex){
       if(card.dataset.trackingReady){
-        if(state.programMode==="select"&&!card.querySelector(".exercise-enabled")){
+        if(state.programMode==="select"){
           var existingId=card.dataset.exercise;
-          var existingHead=document.createElement("label");
-          existingHead.className="exercise-select";
-          existingHead.innerHTML='<input class="exercise-enabled" type="checkbox" aria-label="Oefening selecteren">';
-          card.insertBefore(existingHead,card.firstChild);
+          var existingHead=card.querySelector(".exercise-select");
+          if(!existingHead){
+            existingHead=document.createElement("label");
+            existingHead.className="exercise-select";
+            existingHead.innerHTML='<input class="exercise-enabled" type="checkbox" aria-label="Oefening selecteren">';
+            card.insertBefore(existingHead,card.firstChild);
+          }
           var existingInput=existingHead.querySelector("input");
           existingInput.checked=(state.selectedExerciseIds||[]).indexOf(existingId)>=0;
           existingInput.onchange=function(){
