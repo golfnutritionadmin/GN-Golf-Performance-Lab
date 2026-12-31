@@ -182,8 +182,8 @@ function pauseClockAndSave(){
 /* A restored session must never count time while the app was closed. Freeze
    any previously running clock on startup; tapping Start resumes it. */
 if(active()&&state.activeSession.runningSince){
- var restoredStart=Date.parse(state.activeSession.runningSince);
- if(Number.isFinite(restoredStart))state.activeSession.elapsedSeconds=Math.max(0,Number(state.activeSession.elapsedSeconds)||0)+Math.max(0,Math.floor((Date.now()-restoredStart)/1000));
+ /* A page reload may follow a force-close or browser suspension. Do not
+    include unknown time between launches in the workout duration. */
  state.activeSession.runningSince=null;
  if(typeof window.persist==="function")window.persist();
 }
