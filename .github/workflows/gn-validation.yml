@@ -26,3 +26,14 @@ jobs:
           done
       - name: Test local storage and backup handling
         run: node --test tests/storage.test.cjs
+
+      - name: Package complete test branch
+        if: always()
+        run: zip -r GN-Golf-Performance-Lab-test.zip . -x '.git/*'
+      - name: Upload complete ZIP
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: GN-Golf-Performance-Lab-test
+          path: GN-Golf-Performance-Lab-test.zip
+          retention-days: 7
